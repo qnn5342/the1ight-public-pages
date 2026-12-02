@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Agent Orchestrators 2026: Chọn công cụ nào? — The1ight</title>
+  <meta name="description" content="So sánh cơ chế chạy đa model, quản lý bộ nhớ (Memory) và quy tắc gói thuê bao (OAuth vs API) của Orca, T3 Code, Herdr, Hermes Agent và Grok Bot." />
+  <meta property="og:title" content="AI Agent Orchestrators 2026: Chọn công cụ nào? — The1ight" />
+  <meta property="og:description" content="So sánh Orca, T3 Code, Herdr, Hermes Agent và Grok Bot: cơ chế đa model, giải pháp memory và cách dùng hợp lệ gói Google AI Pro / Codex." />
+  <meta property="og:type" content="article" />
+  <meta property="og:image" content="https://qnn5342.github.io/the1ight-public-pages/multi-agent-orchestrators-2026/og-preview.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      /* The1ight Brand Design Guidelines */
+      --bg-primary: #15333B;
+      --surface: #1d4049;
+      --surface-card: #214C54;
+      --bg-secondary: #2a5662;
+      --border: #3E5E63;
+      --card-light: #EDF2F4;
+
+      --heading: #FDF5DA;
+      --body: #F0F0F0;
+      --muted: #8ba5ab;
+
+      --brand: #FFD94C;
+      --cta-hover: #EAB308;
+      --accent: #4E8770;
+
+      --success: #4E8770;
+      --warning: #FFD94C;
+      --error: #a04545;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--body);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 40px 24px 56px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+
+    .logo-wrap {
+      display: inline-flex;
+      align-items: center;
+      background: #ffffff;
+      padding: 8px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+    }
+
+    .logo-wrap img {
+      height: 44px;
+      width: auto;
+      display: block;
+    }
+
+    .report-meta {
+      text-align: right;
+    }
+
+    .kicker {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--bg-primary);
+      background: var(--brand);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .meta-date {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .hero {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 26px;
+      margin-bottom: 28px;
+    }
+
+    h1 {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: clamp(30px, 4.4vw, 46px);
+      font-weight: 700;
+      color: var(--heading);
+      line-height: 1.16;
+      letter-spacing: -0.015em;
+    }
+
+    .subtitle {
+      margin-top: 10px;
+      font-size: 16.5px;
+      color: var(--muted);
+      max-width: 780px;
+    }
+
+    /* 2 Architecture Groups */
+    .split-banner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .pill-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 22px;
+    }
+
+    .pill-card.control {
+      border-left: 4px solid var(--accent);
+    }
+
+    .pill-card.autonomous {
+      border-left: 4px solid var(--brand);
+    }
+
+    .pill-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 6px;
+      color: var(--heading);
+    }
+
+    .pill-desc {
+      font-size: 14.5px;
+      color: var(--body);
+    }
+
+    /* 5 Platform Cards */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 24px;
+      display: grid;
+      grid-template-columns: 220px 1fr 265px;
+      gap: 22px;
+      align-items: center;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: rgba(255, 217, 76, 0.45);
+      background: var(--surface-card);
+    }
+
+    .card-left {
+      border-right: 1px solid var(--border);
+      padding-right: 18px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: rgba(78, 135, 112, 0.22);
+      color: var(--heading);
+      border: 1px solid rgba(78, 135, 112, 0.45);
+    }
+
+    .badge.highlight {
+      background: rgba(255, 217, 76, 0.16);
+      color: var(--brand);
+      border-color: rgba(255, 217, 76, 0.35);
+    }
+
+    .name {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 25px;
+      font-weight: 700;
+      color: var(--heading);
+      line-height: 1.2;
+    }
+
+    .repo {
+      font-size: 12.5px;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      margin-top: 3px;
+    }
+
+    .tagline {
+      margin-top: 8px;
+      font-size: 13.5px;
+      color: var(--body);
+      font-weight: 500;
+    }
+
+    .card-mid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .info-block h4 {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .info-block p {
+      font-size: 14px;
+      color: var(--body);
+    }
+
+    .card-right {
+      background: var(--bg-primary);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 15px;
+    }
+
+    .status-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 12.5px;
+      margin-bottom: 8px;
+      padding-bottom: 7px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .status-row:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .status-label { color: var(--muted); }
+    .status-val { font-weight: 600; color: var(--heading); text-align: right; }
+    .ok { color: #6ee7b7; }
+    .warn { color: var(--brand); }
+    .no { color: #e29595; }
+
+    /* Footer Decision + ToS */
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 16px;
+    }
+
+    .guide-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 24px;
+    }
+
+    .guide-box h3 {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--heading);
+      margin-bottom: 12px;
+    }
+
+    .guide-list {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      font-size: 14px;
+      color: var(--body);
+    }
+
+    .guide-list strong { color: var(--heading); }
+
+    .tos-box {
+      background: var(--card-light);
+      color: var(--bg-primary);
+      border-radius: 14px;
+      padding: 20px 24px;
+      border: 1px solid var(--border);
+    }
+
+    .tos-box h3 {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--bg-primary);
+      margin-bottom: 8px;
+    }
+
+    .tos-box p {
+      font-size: 13.8px;
+      color: #1d4049;
+      margin-bottom: 8px;
+    }
+
+    .tos-box p:last-child { margin-bottom: 0; }
+
+    .tos-box code {
+      background: rgba(21, 51, 59, 0.1);
+      color: var(--bg-primary);
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px;
+      background: rgba(253, 245, 218, 0.12);
+      padding: 1px 6px;
+      border-radius: 4px;
+      color: var(--heading);
+    }
+
+    .bottom-brand {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: var(--muted);
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .bottom-brand a {
+      color: var(--heading);
+      text-decoration: underline;
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .card {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+      .card-left {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding-right: 0;
+        padding-bottom: 14px;
+      }
+      .split-banner,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .container { padding: 24px 16px 40px; }
+      .card-mid { grid-template-columns: 1fr; }
+      .report-meta { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div class="topbar">
+      <div class="logo-wrap">
+        <img src="./logo-the1ight.png" alt="The1ight — Lighting up your world" />
+      </div>
+      <div class="report-meta">
+        <span class="kicker">Multi-Agent Field Report</span>
+        <div class="meta-date">Cập nhật: 02/12/2026 • Orca • T3 Code • Herdr • Hermes • Grok Bot</div>
+      </div>
+    </div>
+
+    <header class="hero">
+      <h1>AI Agent Orchestrators: Chọn công cụ nào?</h1>
+      <p class="subtitle">So sánh cơ chế chạy đa model, giải pháp bộ nhớ (Memory) và quy tắc sử dụng gói thuê bao (OAuth vs API) cho cộng đồng Builder.</p>
+    </header>
+
+    <section class="split-banner">
+      <div class="pill-card control">
+        <div class="pill-title">Nhóm 1: Control Plane / CLI Wrapper (Orca, T3 Code, Herdr)</div>
+        <div class="pill-desc">Không tự gọi API model; chỉ bọc và điều khiển các CLI chính chủ (<code>agy</code>, <code>codex</code>, <code>claude</code>) chạy trên máy. <strong>Dùng hợp lệ gói Google AI Pro / ChatGPT Plus.</strong></div>
+      </div>
+      <div class="pill-card autonomous">
+        <div class="pill-title">Nhóm 2: Autonomous Agent (Hermes Agent, Grok Bot)</div>
+        <div class="pill-desc">Tự chạy vòng lặp suy nghĩ, bộ nhớ và tool riêng. Não chính cần <strong>API Key / Gateway</strong>; nếu muốn tận dụng gói AI Pro ở Hermes thì gọi <code>agy</code> headless làm <strong>subagent</strong>.</div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <!-- 1. ORCA -->
+      <article class="card">
+        <div class="card-left">
+          <span class="badge">Terminal-First • ADE</span>
+          <div class="name">Orca</div>
+          <div class="repo">stablyai/orca</div>
+          <p class="tagline">Đội quân CLI chạy song song trên Git worktree cô lập</p>
+        </div>
+        <div class="card-mid">
+          <div class="info-block">
+            <h4>Cơ chế đa model</h4>
+            <p>Hỗ trợ sẵn 40+ CLI. Tự tách Git worktree riêng cho từng agent để code song song không đè file nhau; so diff và merge nhánh tốt nhất.</p>
+          </div>
+          <div class="info-block">
+            <h4>Giải pháp bộ nhớ</h4>
+            <p>Cô lập theo worktree. Chia sẻ ngữ cảnh qua Coordinator, diff annotation, file <code>AGENTS.md</code> hoặc gắn <strong>MCP Memory local</strong>.</p>
+          </div>
+        </div>
+        <div class="card-right">
+          <div class="status-row"><span class="status-label">Gói AI Pro (<code>agy</code>)</span><span class="status-val ok">✓ Hợp lệ trực tiếp</span></div>
+          <div class="status-row"><span class="status-label">Điều khiển Phone</span><span class="status-val ok">Mobile Companion App</span></div>
+          <div class="status-row"><span class="status-label">Hợp với</span><span class="status-val">Dev cày nhiều nhánh</span></div>
+        </div>
+      </article>
+
+      <!-- 2. T3 CODE -->
+      <article class="card">
+        <div class="card-left">
+          <span class="badge highlight">Chat-First • Cross-Device</span>
+          <div class="name">T3 Code</div>
+          <div class="repo">pingdotgg/t3code</div>
+          <p class="tagline">Control plane giao diện mượt, đa thiết bị</p>
+        </div>
+        <div class="card-mid">
+          <div class="info-block">
+            <h4>Cơ chế đa model</h4>
+            <p>Server <code>t3</code> chạy local, UI đồng bộ Desktop/Web/iOS/Android. Mở nhiều thread song song cho Codex, Claude, Antigravity; commit/PR 1 nút.</p>
+          </div>
+          <div class="info-block">
+            <h4>Giải pháp bộ nhớ</h4>
+            <p><strong>Portable Handoff</strong>: tự đóng gói ~16k token lịch sử khi đổi họ model giữa chừng + <strong>Code-as-Truth</strong> (tránh auto-memory gây rác).</p>
+          </div>
+        </div>
+        <div class="card-right">
+          <div class="status-row"><span class="status-label">Gói AI Pro (<code>agy</code>)</span><span class="status-val ok">✓ Hợp lệ trực tiếp</span></div>
+          <div class="status-row"><span class="status-label">Điều khiển Phone</span><span class="status-val ok">Web / iOS / Android mượt</span></div>
+          <div class="status-row"><span class="status-label">Hợp với</span><span class="status-val">Đổi model giữa chừng</span></div>
+        </div>
+      </article>
+
+      <!-- 3. HERDR -->
+      <article class="card">
+        <div class="card-left">
+          <span class="badge">Agent-Native • Rust</span>
+          <div class="name">Herdr</div>
+          <div class="repo">herdrdev/herdr</div>
+          <p class="tagline">Terminal multiplexer bền bỉ cho agent đa máy</p>
+        </div>
+        <div class="card-mid">
+          <div class="info-block">
+            <h4>Cơ chế đa model</h4>
+            <p>Chạy daemon nền <code>herdr-core</code> (đóng app/rớt SSH agent vẫn sống). Agent tự gọi agent qua socket <code>hc</code>; gom nhiều VPS qua SSH/Tailscale.</p>
+          </div>
+          <div class="info-block">
+            <h4>Giải pháp bộ nhớ</h4>
+            <p>Theo dõi trạng thái xác định qua protocol <strong>OSC 7501</strong> (<code>working</code> / <code>done</code> / <code>blocked</code>) + tách Git worktree chống xung đột.</p>
+          </div>
+        </div>
+        <div class="card-right">
+          <div class="status-row"><span class="status-label">Gói AI Pro (<code>agy</code>)</span><span class="status-val ok">✓ Hợp lệ trực tiếp</span></div>
+          <div class="status-row"><span class="status-label">Điều khiển Phone</span><span class="status-val warn">Qua SSH / Tunnel ngoài</span></div>
+          <div class="status-row"><span class="status-label">Hợp với</span><span class="status-val">Chạy 24/7 đa VPS/máy</span></div>
+        </div>
+      </article>
+
+      <!-- 4. HERMES AGENT -->
+      <article class="card">
+        <div class="card-left">
+          <span class="badge highlight">Personal AI • Local Memory</span>
+          <div class="name">Hermes Agent</div>
+          <div class="repo">nousresearch/hermes-agent</div>
+          <p class="tagline">Trợ lý cá nhân đa kênh với trí nhớ dài hạn</p>
+        </div>
+        <div class="card-mid">
+          <div class="info-block">
+            <h4>Cơ chế đa model</h4>
+            <p>1 não chính (qua API Key / Nous Portal) + hệ thống Skills, Cron, Telegram/Discord. Đẩy tác vụ code sang <code>agy</code> / <code>codex</code> làm subagent.</p>
+          </div>
+          <div class="info-block">
+            <h4>Giải pháp bộ nhớ</h4>
+            <p><strong>Persistent Local Memory</strong> lưu trực tiếp trên máy — giữ nguyên ngữ cảnh cá nhân và dự án kể cả khi đổi model chính.</p>
+          </div>
+        </div>
+        <div class="card-right">
+          <div class="status-row"><span class="status-label">Gói AI Pro (<code>agy</code>)</span><span class="status-val warn">Chỉ qua subagent CLI</span></div>
+          <div class="status-row"><span class="status-label">Điều khiển Phone</span><span class="status-val ok">Telegram / Discord / Slack</span></div>
+          <div class="status-row"><span class="status-label">Hợp với</span><span class="status-val">Trợ lý cá nhân &amp; non-tech</span></div>
+        </div>
+      </article>
+
+      <!-- 5. GROK BOT -->
+      <article class="card">
+        <div class="card-left">
+          <span class="badge">Cloud VM • 24/7 Teammates</span>
+          <div class="name">Grok Bot</div>
+          <div class="repo">xAI Ecosystem</div>
+          <p class="tagline">Nhân viên ảo chạy độc lập trên máy tính Cloud</p>
+        </div>
+        <div class="card-mid">
+          <div class="info-block">
+            <h4>Cơ chế đa model</h4>
+            <p>Mỗi bot sở hữu 1 Cloud VM riêng (có browser, terminal, file system). Nhiều bot chuyên vai trò tự giao việc cho nhau kể cả khi tắt máy cá nhân.</p>
+          </div>
+          <div class="info-block">
+            <h4>Giải pháp bộ nhớ</h4>
+            <p>Persistent cloud memory xuyên phiên + khả năng tự ghi nhớ và lặp lại quy trình (routine) sau khi được hướng dẫn một lần.</p>
+          </div>
+        </div>
+        <div class="card-right">
+          <div class="status-row"><span class="status-label">Gói AI Pro (<code>agy</code>)</span><span class="status-val no">✕ Hạ tầng Cloud riêng</span></div>
+          <div class="status-row"><span class="status-label">Điều khiển Phone</span><span class="status-val ok">Mobile App / Slack</span></div>
+          <div class="status-row"><span class="status-label">Hợp với</span><span class="status-val">Tự động hóa 24/7 Cloud</span></div>
+        </div>
+      </article>
+    </section>
+
+    <footer class="footer-grid">
+      <div class="guide-box">
+        <h3>Hướng dẫn chọn nhanh theo bài toán</h3>
+        <ul class="guide-list">
+          <li>• <strong>Điều khiển qua phone mượt, hay đổi model giữa chừng:</strong> Chọn <strong>T3 Code</strong>.</li>
+          <li>• <strong>Cày nhiều nhánh song song trên máy cá nhân:</strong> Chọn <strong>Orca</strong>.</li>
+          <li>• <strong>Chạy đội quân agent đa máy/VPS bền bỉ không sợ rớt:</strong> Chọn <strong>Herdr</strong>.</li>
+          <li>• <strong>Trợ lý cá nhân nhớ dài hạn qua Telegram + gọi <code>agy</code> làm phụ:</strong> Chọn <strong>Hermes</strong>.</li>
+        </ul>
+      </div>
+
+      <div class="tos-box">
+        <h3>Lưu ý ToS Google AI Pro (12/2026)</h3>
+        <p>Google <strong>cấm</strong> trích xuất hoặc proxy OAuth token từ gói consumer (<code>agy</code>, <code>gemini-cli</code>) để làm model chính cho harness ngoài (dễ bị khóa quyền Antigravity).</p>
+        <p>Luôn chạy qua <strong>CLI chính chủ</strong> (Orca / T3 Code / Herdr) hoặc gọi <code>agy</code> headless làm <strong>subagent</strong> của Hermes.</p>
+      </div>
+    </footer>
+
+    <div class="bottom-brand">
+      <span>Tổng hợp từ <strong>The1ight</strong> • Lighting up your world</span>
+      <span>02/12/2026</span>
+    </div>
+  </main>
+</body>
+</html>
