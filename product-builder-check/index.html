@@ -6,6 +6,76 @@
   <title>Product Builder Check (25 câu thực chiến) — the1ight</title>
   <meta name="description" content="25 câu tình huống thực chiến dành cho Vibe Coder giúp bạn kiểm tra nền tảng sản phẩm (101) và Agentic Coding (201), có chấm điểm và giải thích ngay sau từng câu.">
   <link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    (function (doc, ph) {
+      if (ph.__SV) return;
+      window.posthog = ph;
+      ph._i = [];
+      ph.init = function (apiKey, config, name) {
+        function bindMethod(target, methodPath) {
+          var parts = methodPath.split('.');
+          var obj = target;
+          var method = methodPath;
+          if (parts.length === 2) {
+            obj = target[parts[0]];
+            method = parts[1];
+          }
+          obj[method] = function () {
+            obj.push([method].concat(Array.prototype.slice.call(arguments, 0)));
+          };
+        }
+
+        var scriptEl = doc.createElement('script');
+        scriptEl.type = 'text/javascript';
+        scriptEl.crossOrigin = 'anonymous';
+        scriptEl.async = true;
+        scriptEl.src = config.api_host.replace('.i.posthog.com', '-assets.i.posthog.com') + '/static/array.js';
+        var firstScript = doc.getElementsByTagName('script')[0];
+        if (firstScript && firstScript.parentNode) {
+          firstScript.parentNode.insertBefore(scriptEl, firstScript);
+        } else if (doc.head) {
+          doc.head.appendChild(scriptEl);
+        }
+
+        var instance = ph;
+        if (typeof name !== 'undefined') {
+          instance = ph[name] = [];
+        } else {
+          name = 'posthog';
+        }
+        instance.people = instance.people || [];
+        instance.toString = function (noStub) {
+          var label = 'posthog';
+          if (name !== 'posthog') label += '.' + name;
+          return noStub ? label : label + ' (stub)';
+        };
+        instance.people.toString = function () {
+          return instance.toString(1) + '.people (stub)';
+        };
+
+        var methods = [
+          'capture', 'identify', 'alias',
+          'people.set', 'people.set_once', 'set_config',
+          'register', 'register_once', 'unregister',
+          'opt_out_capturing', 'has_opted_out_capturing', 'opt_in_capturing',
+          'reset', 'isFeatureEnabled', 'onFeatureFlags', 'reloadFeatureFlags',
+          'group', 'identifyGroup', 'getFeatureFlag', 'getFeatureFlagPayload'
+        ];
+        for (var idx = 0; idx < methods.length; idx++) {
+          bindMethod(instance, methods[idx]);
+        }
+        ph._i.push([apiKey, config, name]);
+      };
+      ph.__SV = 1;
+    })(document, window.posthog || []);
+
+    window.posthog.init('phc_CqcaS6dHT3wEefPnPKPpGkqnCKYTSUfzE9S7EzWLehtb', {
+      api_host: 'https://us.i.posthog.com',
+      person_profiles: 'identified_only',
+      capture_pageview: true,
+      capture_pageleave: true
+    });
+  </script>
   <style>
     :root {
       --bg: #16343A;
@@ -656,7 +726,7 @@
         <img class="logo" src="https://the1ight.com/wp-content/uploads/2026/11/logo-the1ight.png" alt="the1ight — Lighting up your world" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
         <strong hidden>the<span class="accent">1</span>ight</strong>
       </a>
-      <a class="navlink course-link" id="nav-course-link" href="https://the1ight.com/vibe-coding-for-newbie/?utm_source=product-builder-check&amp;utm_medium=quiz&amp;utm_campaign=vibe-coding-dec2026&amp;utm_content=header">← Quay lại khóa học</a>
+      <a class="navlink course-link" id="nav-course-link" data-course-placement="header" href="https://the1ight.com/vibe-coding-for-newbie/?utm_source=product-builder-check&amp;utm_medium=quiz&amp;utm_campaign=vibe-coding-dec2026&amp;utm_content=header">← Quay lại khóa học</a>
     </nav>
   </header>
 
@@ -684,7 +754,7 @@
      *    redirect: 'follow' (simple request, tránh lỗi CORS preflight).
      * 4. Khi leadEndpoint để trống '', form chạy ở chế độ chờ kết nối an toàn,
      *    không gửi dữ liệu ra ngoài và không gọi endpoint giả.
-     * Optional analytics: window.the1ightTrack(name, anonymousPayload)
+     * Analytics: PostHog (window.posthog.capture) + optional window.the1ightTrack
      * ========================================================================= */
     const CONFIG = {
       leadEndpoint: 'https://script.google.com/macros/s/AKfycbzkKQyAAEPR6EVcC6-JYkKKGWfkolgLbhArMR9fga44k_IrXFdcs99ASaLv5xav3vue/exec',
@@ -1083,11 +1153,33 @@
       }
     }
 
-    function track(name, data = {}) {
+    function track(eventName, props = {}) {
+      const payload = { ...props, quiz_version: CONFIG.version, ...utm };
+      try {
+        if (window.posthog && typeof window.posthog.capture === 'function') {
+          window.posthog.capture(eventName, payload);
+        }
+      } catch (_) {}
       if (analyticsAllowed && typeof window.the1ightTrack === 'function') {
-        window.the1ightTrack(name, { ...data, version: CONFIG.version });
+        window.the1ightTrack(eventName, { ...props, version: CONFIG.version });
       }
     }
+
+    function currentRecommendationKey() {
+      if (state.answers.every(a => a !== null)) {
+        return recommend(score()).key;
+      }
+      return 'none';
+    }
+
+    document.addEventListener('click', e => {
+      const link = e.target.closest('a[data-course-placement]');
+      if (!link) return;
+      track('course_click', {
+        placement: link.dataset.coursePlacement,
+        recommendation: currentRecommendationKey()
+      });
+    });
 
     function courseLink(anchor = 't1l-offers', content = 'result') {
       const u = new URL(CONFIG.courseUrl);
@@ -1133,7 +1225,8 @@
         move('result');
         return;
       }
-      track('assessment_start');
+      const resumed = state.answers.some(a => a !== null);
+      track('quiz_start', { resumed });
       move('quiz');
     }
 
@@ -1143,6 +1236,7 @@
       reviewOpen = false;
       reviewFilter = 'all';
       persist();
+      track('quiz_start', { resumed: false });
       move('quiz');
     }
 
@@ -1161,7 +1255,7 @@
                 <a class="btn secondary" href="#inside">Bài này đo những gì?</a>
               </div>
               <div class="course-home">
-                <a class="btn secondary" href="${courseLink('', 'home')}">Xem lại lộ trình Vibe Coding 101 &amp; 201</a>
+                <a class="btn secondary" data-course-placement="home" href="${courseLink('', 'home')}">Xem lại lộ trình Vibe Coding 101 &amp; 201</a>
                 <p class="small muted">Bạn không cần hoàn thành bài đánh giá để tham gia khóa học.</p>
               </div>
               <div class="pills">
@@ -1364,7 +1458,7 @@
             <div class="course-pause small">
               <strong>Muốn học những kiến thức này một cách bài bản hơn?</strong>
               <p class="muted">Bạn có thể tạm dừng bài test và khám phá lộ trình học cùng the1ight. ${saveAvailable ? 'Tiến độ làm bài được lưu trên trình duyệt này.' : 'Trình duyệt hiện không hỗ trợ lưu tiến độ.'}</p>
-              <a href="${courseLink('', 'during-quiz')}">Xem khóa học →</a>
+              <a data-course-placement="during-quiz" href="${courseLink('', 'during-quiz')}">Xem khóa học →</a>
             </div>
           </section>
         </div>
@@ -1376,8 +1470,15 @@
       optionButtons.forEach(btn => {
         btn.onclick = () => {
           if (state.answers[i] !== null) return; // Khóa không cho sửa gian lận điểm
-          state.answers[i] = Number(btn.dataset.choice);
+          const choice = Number(btn.dataset.choice);
+          state.answers[i] = choice;
           persist();
+          track('quiz_answer', {
+            question_number: i + 1,
+            group_name: GROUPS[g][0],
+            is_correct: choice === q.a,
+            is_unsure: choice === 4
+          });
           quiz();
           // Giữ trải nghiệm mượt: đưa focus sang nút Câu tiếp theo để bàn phím đi tiếp nhanh
           const nextBtn = document.getElementById('next');
@@ -1442,10 +1543,24 @@
       `;
       app.querySelectorAll('[data-goal]').forEach(b => {
         b.onclick = () => {
+          const wasFinished = state.finished;
           state.goal = Number(b.dataset.goal);
           state.finished = true;
           persist();
-          track('assessment_complete');
+          if (!wasFinished) {
+            const s = score();
+            const r = recommend(s);
+            const badge = getBadge(r.total);
+            const weak = getWeakGroups(s);
+            track('quiz_complete', {
+              total_score: r.total,
+              score_101: r.p,
+              score_201: r.t,
+              badge: badge.name,
+              recommendation: r.key,
+              top_gap: weak.length ? weak[0].g[0] : 'none'
+            });
+          }
           move('result');
         };
       });
@@ -1456,6 +1571,16 @@
       return GROUPS.map(g =>
         state.answers.slice(g[1], g[2]).reduce((n, a, j) => n + (a === QUESTIONS[g[1] + j].a ? 1 : 0), 0)
       );
+    }
+
+    function getWeakGroups(s) {
+      return GROUPS.map((g, idx) => {
+        const len = g[2] - g[1];
+        return { g, idx, len, got: s[idx], missed: len - s[idx], ratio: s[idx] / len };
+      })
+        .filter(x => x.ratio < 1)
+        .sort((a, b) => a.ratio - b.ratio || b.missed - a.missed)
+        .slice(0, 3);
     }
 
     function recommend(s) {
@@ -1627,13 +1752,7 @@
       const wrongCount = QUESTIONS.reduce((acc, q, idx) => acc + (state.answers[idx] !== q.a ? 1 : 0), 0);
 
       // Top 2–3 lỗ hổng lớn nhất (ưu tiên tỷ lệ đúng thấp nhất, hòa thì số câu sai nhiều hơn)
-      const weak = GROUPS.map((g, idx) => {
-        const len = g[2] - g[1];
-        return { g, idx, len, got: s[idx], missed: len - s[idx], ratio: s[idx] / len };
-      })
-        .filter(x => x.ratio < 1)
-        .sort((a, b) => a.ratio - b.ratio || b.missed - a.missed)
-        .slice(0, 3);
+      const weak = getWeakGroups(s);
 
       const shareText = buildShareText(r, badge, weak);
       const endpointReady = Boolean(CONFIG.leadEndpoint);
@@ -1700,11 +1819,11 @@
               <div class="eyebrow">ĐIỂM BẮT ĐẦU ĐỀ XUẤT</div>
               <h2 style="font-size:32px">${r.course}</h2>
               <p>${r.why}</p>
-              <a class="btn" data-cta="${r.key}" href="${r.url}" target="_blank" rel="noopener">${r.cta}</a>
-              <a class="alt" href="${courseLink('t1l-offers', 'compare')}" target="_blank" rel="noopener">So sánh cả hai chặng &amp; học phí</a>
+              <a class="btn" data-cta="${r.key}" data-course-placement="result-primary" href="${r.url}" target="_blank" rel="noopener">${r.cta}</a>
+              <a class="alt" data-course-placement="result-compare" href="${courseLink('t1l-offers', 'compare')}" target="_blank" rel="noopener">So sánh cả hai chặng &amp; học phí</a>
               <div class="miniproof">
                 Thực hành trên ý tưởng cá nhân · Giảng viên review trực tiếp · Tài liệu và cộng đồng học viên.<br>
-                <a href="${courseLink('t1l-curriculum', 'curriculum')}" target="_blank" rel="noopener">Xem giáo trình chi tiết trước khi quyết định.</a>
+                <a data-course-placement="result-curriculum" href="${courseLink('t1l-curriculum', 'curriculum')}" target="_blank" rel="noopener">Xem giáo trình chi tiết trước khi quyết định.</a>
               </div>
             </aside>
           </div>
@@ -1752,13 +1871,13 @@
             <h2 style="font-size:34px">Từ biết Vibe Code đến thực sự làm chủ sản phẩm.</h2>
             <p>Nếu bài test giúp bạn nhận ra những khoảng trống trong kiến thức của mình, đó cũng chính là những nội dung mà the1ight muốn giúp bạn hoàn thiện thông qua lộ trình Vibe Coding 101 &amp; 201.</p>
             <p>Học có hệ thống, từ tư duy sản phẩm, nền tảng công nghệ đến việc sử dụng Coding Agent để tự xây dựng và vận hành sản phẩm của riêng mình.</p>
-            <a class="btn" data-cta="course-return" href="${courseLink('', 'result-return')}">Quay lại xem lộ trình khóa học →</a>
+            <a class="btn" data-cta="course-return" data-course-placement="result-return" href="${courseLink('', 'result-return')}">Quay lại xem lộ trình khóa học →</a>
           </section>
 
           <section class="lead" id="lead">
             ${endpointReady ? '' : '<span class="previewbadge">CHẾ ĐỘ CHỜ KẾT NỐI · CHƯA GẮN WEBHOOK NHẬN DỮ LIỆU</span>'}
             <h2 style="font-size:34px">Muốn góp ý bài test hoặc<br><span class="accent">nhận tư vấn lộ trình theo kết quả này?</span></h2>
-            <p class="muted">Để lại thông tin nếu bạn muốn the1ight góp ý điểm bắt đầu phù hợp dựa trên điểm số và mục tiêu hiện tại, hoặc nhắn thẳng qua <a href="${CONFIG.zaloUrl}" target="_blank" rel="noopener" class="accent">Zalo the1ight</a>.</p>
+            <p class="muted">Để lại thông tin nếu bạn muốn the1ight góp ý điểm bắt đầu phù hợp dựa trên điểm số và mục tiêu hiện tại, hoặc nhắn thẳng qua <a data-course-placement="lead-zalo" href="${CONFIG.zaloUrl}" target="_blank" rel="noopener" class="accent">Zalo the1ight</a>.</p>
             <form id="leadform">
               <div class="formgrid">
                 <div>
@@ -1807,7 +1926,7 @@
             </details>
             <details>
               <summary>Thông tin và quyền riêng tư</summary>
-              <p>Câu trả lời và tiến độ làm bài được lưu cục bộ trên trình duyệt của bạn (localStorage) để bạn có thể làm tiếp hoặc xem lại. Khi bạn chủ động điền và gửi form phía trên, thông tin liên hệ cùng bản tóm tắt kết quả sẽ được lưu về hệ thống tư vấn của the1ight (Google Sheet) và hệ thống sẽ gửi email tóm tắt gợi ý cải thiện tới hộp thư của bạn. Trang không gắn pixel quảng cáo. Bạn có thể yêu cầu ngừng nhận thông tin hoặc xóa dữ liệu bất cứ lúc nào qua <a href="${CONFIG.zaloUrl}" target="_blank" rel="noopener" class="accent">Zalo the1ight</a> hoặc trả lời trực tiếp email nhận được.</p>
+              <p>Câu trả lời và tiến độ làm bài được lưu cục bộ trên trình duyệt của bạn (localStorage) để bạn có thể làm tiếp hoặc xem lại. Trang có dùng PostHog để thống kê lượt truy cập và tỷ lệ hoàn thành nhằm cải thiện bài test, không gắn pixel quảng cáo. Khi bạn chủ động điền và gửi form phía trên, thông tin liên hệ cùng bản tóm tắt kết quả sẽ được lưu về hệ thống tư vấn của the1ight (Google Sheet) và hệ thống sẽ gửi email tóm tắt gợi ý cải thiện tới hộp thư của bạn. Bạn có thể yêu cầu ngừng nhận thông tin hoặc xóa dữ liệu bất cứ lúc nào qua <a data-course-placement="privacy-zalo" href="${CONFIG.zaloUrl}" target="_blank" rel="noopener" class="accent">Zalo the1ight</a> hoặc trả lời trực tiếp email nhận được.</p>
               <button type="button" class="linkbtn" id="clear">Xóa tiến độ và kết quả trên thiết bị này</button>
             </details>
           </section>
@@ -1816,7 +1935,14 @@
 
       const copyBtn = document.getElementById('copy-result');
       const copyStatus = document.getElementById('copy-status');
-      copyBtn.onclick = () => copyShareResult(copyBtn, copyStatus, shareText);
+      copyBtn.onclick = () => {
+        track('result_copy', {
+          total_score: r.total,
+          badge: badge.name,
+          recommendation: r.key
+        });
+        copyShareResult(copyBtn, copyStatus, shareText);
+      };
 
       const answersEl = document.getElementById('answers');
       const reviewToggle = document.getElementById('reviewtoggle');
@@ -1857,9 +1983,6 @@
       };
 
       document.getElementById('leadform').onsubmit = e => submitLead(e, r, s, badge, weak, wrongCount);
-      app.querySelectorAll('[data-cta]').forEach(a => {
-        a.onclick = () => track('course_click', { recommendation: r.key });
-      });
     }
 
     async function submitLead(e, r, s, badge, weak, wrongCount) {
@@ -1887,10 +2010,18 @@
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), 15000);
 
+      const phone = String(data.get('phone') || '').trim();
+      const leadEventProps = {
+        recommendation: r.key,
+        badge: badge.name,
+        has_email: Boolean(email),
+        has_phone: Boolean(phone)
+      };
+
       const payload = {
         name,
         email,
-        phone: String(data.get('phone') || '').trim(),
+        phone,
         role: String(data.get('role') || ''),
         goal: state.goal !== null && GOALS[state.goal] ? GOALS[state.goal] : '',
         totalScore: `${r.total}/${TOTAL_Q}`,
@@ -1937,11 +2068,13 @@
         let body = null;
         try { body = await res.json(); } catch (_) {}
         if (body && body.ok === false) throw new Error(body.error || 'Server rejected');
+        track('lead_submit_success', leadEventProps);
         status.textContent = email
           ? 'Đã lưu kết quả và gửi bản tóm tắt lộ trình cải thiện qua email của bạn. Nhớ kiểm tra thêm mục Quảng cáo / Spam nếu chưa thấy nhé!'
           : 'Đã lưu kết quả của bạn. the1ight sẽ liên hệ tư vấn theo thông tin bạn cung cấp.';
         form.reset();
       } catch (err) {
+        track('lead_submit_error', leadEventProps);
         status.textContent = 'Chưa gửi được thông tin. Bạn có thể thử lại hoặc nhắn trực tiếp qua Zalo của the1ight.';
       } finally {
         clearTimeout(timer);
