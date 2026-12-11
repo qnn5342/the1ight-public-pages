@@ -1,0 +1,695 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Học AI thế nào cho hiệu quả? — Quang Nguyễn</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg:#15333B; --surface:#1d4049; --surface-2:#2a5662; --border:#3E5E63;
+      --heading:#FDF5DA; --ink:#F0F0F0; --soft:#8ba5ab;
+      --accent:#FFD94C; --accent-strong:#EAB308; --accent-2:#4E8770;
+      --card-light:#EDF2F4;
+      --slide-pad-y:clamp(40px,5.2vh,84px);
+      --slide-pad-x:clamp(48px,6vw,128px);
+      --surface-inset:clamp(24px,2.4vw,44px);
+    }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html, body { width:100%; height:100%; overflow:hidden; background:var(--bg); }
+    body { font-family:'Be Vietnam Pro', system-ui, sans-serif; color:var(--ink); -webkit-font-smoothing:antialiased; }
+    h1,h2,h3 { font-family:'Fraunces', Georgia, serif; color:var(--heading); }
+
+    /* Subtle ambient background — understated brand depth, never competes with copy */
+    .ambient {
+      position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden;
+    }
+    .ambient::before {
+      content:''; position:absolute; width:52vw; height:52vw; top:-20vw; right:-14vw;
+      background:radial-gradient(circle, rgba(78,135,112,0.16) 0%, rgba(21,51,59,0) 70%);
+    }
+    .ambient::after {
+      content:''; position:absolute; width:44vw; height:44vw; bottom:-18vw; left:-10vw;
+      background:radial-gradient(circle, rgba(255,217,76,0.07) 0%, rgba(21,51,59,0) 70%);
+    }
+
+    #viewport { position:fixed; inset:0 0 64px 0; overflow:hidden; z-index:1; }
+    .slide {
+      position:absolute; inset:0;
+      padding:var(--slide-pad-y) var(--slide-pad-x);
+      display:none; flex-direction:column;
+      opacity:0; transition:opacity .32s ease;
+    }
+    .slide.active { display:flex; opacity:1; }
+    .slide-content {
+      flex:1; min-height:0;
+      display:flex; flex-direction:column;
+      overflow-y:auto;
+    }
+    .slide-content[style*="justify-content:center"] {
+      justify-content:safe center !important;
+    }
+    .slide-surface { padding:var(--surface-inset); }
+
+    /* Projection-grade fluid typography floor */
+    .slide          { font-size:clamp(28px,2.45vw,42px); line-height:1.42; }
+    .slide h1       { font-size:clamp(56px,6.2vw,100px); line-height:1.08; letter-spacing:-.025em; font-weight:700; }
+    .slide h2       { font-size:clamp(38px,3.3vw,58px);  line-height:1.15; letter-spacing:-.015em; font-weight:700; }
+    .slide h3       { font-size:clamp(30px,2.6vw,44px);  line-height:1.22; font-weight:600; }
+    .slide .lead    { font-size:clamp(30px,2.7vw,46px);  line-height:1.4; color:var(--soft); }
+    .slide .caption { font-size:clamp(22px,1.75vw,32px); line-height:1.35; color:var(--soft); }
+
+    .slide ul       { list-style:none; display:flex; flex-direction:column; gap:clamp(14px,2vh,24px); }
+    .slide li       { position:relative; padding-left:.95em; }
+    .slide li::before {
+      content:''; position:absolute; left:0; top:.56em;
+      width:.36em; height:.36em;
+      border-radius:999px; background:var(--accent-2);
+    }
+    .slide ul.accent-dots li::before { background:var(--accent); }
+
+    /* Reusable editorial pills & cards */
+    .eyebrow {
+      display:inline-flex; align-items:center; width:fit-content;
+      padding:.38em .82em; border-radius:999px;
+      font-size:clamp(22px,1.7vw,32px); font-weight:600; letter-spacing:.01em;
+      background:rgba(42,86,98,.65); border:1px solid var(--border); color:var(--heading);
+    }
+    .eyebrow-accent {
+      background:rgba(255,217,76,.13); border-color:rgba(255,217,76,.45); color:var(--accent);
+    }
+    .eyebrow-sage {
+      background:rgba(78,135,112,.22); border-color:rgba(78,135,112,.55); color:#b9e2cf;
+    }
+
+    .card {
+      background:var(--surface); border:1px solid var(--border);
+      border-radius:clamp(16px,1.6vw,26px);
+    }
+    .card-alt {
+      background:var(--surface-2); border:1px solid var(--border);
+      border-radius:clamp(16px,1.6vw,26px);
+    }
+    .card-accent {
+      background:var(--surface); border:1px solid rgba(255,217,76,.45);
+      border-radius:clamp(16px,1.6vw,26px);
+    }
+
+    .accent-rule {
+      width:clamp(56px,5vw,92px); height:4px; border-radius:999px; background:var(--accent);
+    }
+
+    .text-dense { font-size:clamp(28px,2.2vw,40px); line-height:1.38; }
+    .hl { color:var(--accent); font-weight:600; }
+    .hl-heading { color:var(--heading); font-weight:600; }
+    .hl-sage { color:#9ad5bb; font-weight:600; }
+
+    /* Grid layouts */
+    .two-col {
+      display:grid; grid-template-columns:repeat(2, minmax(0, 1fr));
+      gap:clamp(20px,2.6vw,44px); align-items:stretch;
+    }
+    .three-col {
+      display:grid; grid-template-columns:repeat(3, minmax(0, 1fr));
+      gap:clamp(18px,2vw,32px); align-items:stretch;
+    }
+    .four-col {
+      display:grid; grid-template-columns:repeat(4, minmax(0, 1fr));
+      gap:clamp(16px,1.8vw,28px); align-items:stretch;
+    }
+    .bio-grid {
+      display:grid; grid-template-columns:minmax(0, 0.62fr) minmax(0, 1.55fr);
+      gap:clamp(18px,2.2vw,36px); align-items:stretch;
+    }
+    .prompt-bar {
+      display:flex; align-items:center; gap:clamp(14px,1.6vw,24px);
+      padding:clamp(14px,1.5vh,22px) clamp(20px,2vw,32px);
+      border-radius:clamp(12px,1.2vw,18px);
+      background:rgba(78,135,112,.16);
+      border:1px solid rgba(78,135,112,.5);
+      border-left:5px solid var(--accent);
+      font-size:clamp(24px,1.95vw,34px); line-height:1.35; color:var(--heading);
+    }
+    .prompt-tag {
+      flex:none; padding:.28em .7em; border-radius:999px;
+      background:rgba(255,217,76,.16); color:var(--accent);
+      font-size:clamp(20px,1.5vw,28px); font-weight:700; white-space:nowrap;
+    }
+    .course-link-card {
+      display:flex; align-items:center; justify-content:space-between; gap:clamp(16px,2vw,32px);
+      padding:clamp(16px,1.8vh,26px) clamp(22px,2.2vw,36px);
+      border-radius:clamp(14px,1.4vw,22px);
+      background:rgba(255,217,76,.1); border:1px solid rgba(255,217,76,.48);
+      text-decoration:none; color:var(--heading);
+      transition:background .2s ease, border-color .2s ease;
+    }
+    .course-link-card:hover { background:rgba(255,217,76,.17); border-color:var(--accent); }
+    .course-tile {
+      display:flex; flex-direction:column; justify-content:space-between; gap:clamp(14px,2vh,24px);
+      text-decoration:none; color:var(--ink);
+      transition:transform .18s ease, border-color .18s ease, background .18s ease;
+    }
+    .course-tile:hover { transform:translateY(-3px); border-color:var(--accent); background:var(--surface-2); }
+    @media (max-width: 1024px) {
+      .four-col { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+      .three-col { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+      .bio-grid { grid-template-columns:1fr; }
+    }
+
+    /* Bottom navigation bar — required on every deck */
+    #nav {
+      position:fixed; left:0; right:0; bottom:0; height:64px; z-index:50;
+      display:flex; align-items:center; justify-content:center; gap:20px;
+      background:rgba(21,51,59,.92); backdrop-filter:blur(10px);
+      border-top:1px solid var(--border);
+    }
+    #prev, #next { cursor:pointer; border:none; background:none; color:var(--ink); padding:8px 14px; font-size:18px; border-radius:10px; font-family:inherit; }
+    #prev:hover:not(:disabled), #next:hover:not(:disabled) { background:rgba(255,255,255,.06); }
+    #prev:disabled, #next:disabled { opacity:.25; cursor:default; }
+    #dots { display:flex; gap:8px; align-items:center; max-width:60vw; overflow-x:auto; }
+    #dots .dot { width:10px; height:10px; padding:0; border-radius:999px; background:var(--border); border:none; cursor:pointer; transition:all .2s; flex:none; }
+    #dots .dot.active { width:28px; background:var(--accent); }
+    #counter { font-size:18px; color:var(--soft); font-variant-numeric:tabular-nums; min-width:68px; text-align:center; }
+  </style>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+
+  <div id="viewport">
+
+    <!-- ============ SLIDE 1: COVER ============ -->
+    <section class="slide active">
+      <div class="slide-content" style="justify-content:space-between;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:16px;">
+          <span class="eyebrow eyebrow-accent">Talk · 120 phút</span>
+          <span class="caption" style="letter-spacing:.04em;">THE1IGHT</span>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:clamp(22px,3vh,40px); max-width:26em;">
+          <div class="accent-rule"></div>
+          <h1 style="font-size:clamp(60px,6.8vw,112px);">Học AI thế nào cho hiệu quả?</h1>
+          <p class="lead" style="max-width:26em;">
+            Đi đúng lộ trình từ tra cứu trên web đến tự xây sản phẩm &amp; trợ lý — mà không bị ngợp, không mất tư duy.
+          </p>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:24px; border-top:1px solid var(--border); padding-top:clamp(16px,2vh,26px);">
+          <p class="caption" style="color:var(--heading);">Quang Nguyễn · Founder The1ight</p>
+          <p class="caption">10 năm Product Management · Làm &amp; dạy AI thực chiến</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 2: NGHỊCH LÝ THỜI ĐẠI AI ============ -->
+    <section class="slide">
+      <div class="slide-content" style="justify-content:center; gap:clamp(18px,2.8vh,34px);">
+        <div style="display:flex; flex-direction:column; gap:clamp(8px,1.2vh,14px);">
+          <span class="eyebrow">01 · Bối cảnh</span>
+          <h2>AI khiến mọi thứ quá dễ — và đó là cái bẫy lớn nhất</h2>
+        </div>
+
+        <div class="two-col text-dense">
+          <article class="card slide-surface" style="display:flex; flex-direction:column; gap:clamp(14px,1.8vh,22px);">
+            <h3 style="color:#9ad5bb;">Thuận lợi chưa từng có</h3>
+            <ul>
+              <li>Tìm kiếm, tra cứu, tổng hợp kiến thức chỉ mất vài giây.</li>
+              <li>Mọi câu trả lời đều có sẵn trước mặt, gần như không còn rào cản tiếp cận.</li>
+            </ul>
+          </article>
+
+          <article class="card-accent slide-surface" style="display:flex; flex-direction:column; gap:clamp(14px,1.8vh,22px);">
+            <h3 style="color:var(--accent);">Khó khăn đi kèm</h3>
+            <ul class="accent-dots">
+              <li><span class="hl-heading">Quá dễ → dễ lười biếng:</span> ỷ lại vào AI, dần bỏ qua bước tự suy nghĩ.</li>
+              <li><span class="hl-heading">Quá nhiều → dễ ngợp:</span> lạc trong ma trận công cụ &amp; tin tức mới mỗi ngày.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="prompt-bar">
+          <span class="prompt-tag">Hỏi cả phòng</span>
+          <span>Gần đây bạn có từng lưu hàng chục bài về AI nhưng cuối cùng chẳng dùng nổi cái nào không?</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 3: GIỚI THIỆU BẢN THÂN ============ -->
+    <section class="slide">
+      <div class="slide-content" style="justify-content:center; gap:clamp(16px,2.4vh,30px);">
+        <div style="display:flex; flex-direction:column; gap:clamp(6px,1vh,12px);">
+          <span class="eyebrow">02 · Người chia sẻ</span>
+          <h2>Mình tiếp cận AI từ góc nhìn người làm sản phẩm</h2>
+        </div>
+
+        <div class="bio-grid" style="min-height:0;">
+          <figure class="card-accent" style="overflow:hidden; display:flex; flex-direction:column; background:#edf2f4; min-height:0;">
+            <div style="position:relative; flex:1; min-height:clamp(220px,36vh,420px); overflow:hidden;">
+              <img src="assets/quang-portrait.jpg" alt="Quang Nguyễn — Founder The1ight" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 14%; display:block;" />
+            </div>
+            <figcaption style="background:var(--surface); padding:clamp(12px,1.4vh,20px) clamp(16px,1.6vw,26px); border-top:1px solid var(--border); flex:none;">
+              <div style="font-family:'Fraunces', Georgia, serif; font-size:clamp(24px,2vw,34px); color:var(--heading); font-weight:700; line-height:1.2;">Quang Nguyễn</div>
+              <div class="caption" style="color:var(--accent); font-size:clamp(20px,1.5vw,28px);">Founder The1ight</div>
+            </figcaption>
+          </figure>
+
+          <div class="two-col" style="gap:clamp(12px,1.4vw,20px); font-size:clamp(20px,1.72vw,34px); line-height:1.3;">
+            <article class="card slide-surface" style="padding:clamp(14px,1.35vw,22px); display:flex; flex-direction:column; gap:6px;">
+              <span class="caption" style="color:var(--accent); font-weight:600; font-size:clamp(18px,1.4vw,26px);">Du học Mỹ</span>
+              <p>Tốt nghiệp <span class="hl-heading">Kế toán – Tài chính</span> không cần ChatGPT <span style="color:var(--soft);">(hồi đó chưa có).</span></p>
+            </article>
+
+            <article class="card slide-surface" style="padding:clamp(14px,1.35vw,22px); display:flex; flex-direction:column; gap:6px;">
+              <span class="caption" style="color:var(--accent); font-weight:600; font-size:clamp(18px,1.4vw,26px);">Consulting</span>
+              <p>Về Việt Nam từ thời ở Mỹ còn chưa có Uber; học cách <span class="hl-heading">nói chuyện với khách hàng &amp; người dùng.</span></p>
+            </article>
+
+            <article class="card slide-surface" style="padding:clamp(14px,1.35vw,22px); display:flex; flex-direction:column; gap:6px;">
+              <span class="caption" style="color:var(--accent); font-weight:600; font-size:clamp(18px,1.4vw,26px);">10 năm Product</span>
+              <p>Làm Product Management 10 năm <span class="hl-heading">không cần AI</span> <span style="color:var(--soft);">(vì chưa có)</span> — học cách xây sản phẩm giải quyết vấn đề của con người.</p>
+            </article>
+
+            <article class="card-alt slide-surface" style="padding:clamp(14px,1.35vw,22px); display:flex; flex-direction:column; gap:6px; border-color:rgba(78,135,112,.6);">
+              <span class="caption" style="color:#9ad5bb; font-weight:600; font-size:clamp(18px,1.4vw,26px);">Hiện tại · The1ight</span>
+              <p>Trực tiếp <span class="hl-heading">làm AI và dạy AI</span> cho cá nhân &amp; doanh nghiệp.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 4: BẢN ĐỒ 4 TẦNG NĂNG LỰC ============ -->
+    <section class="slide">
+      <div class="slide-content" style="justify-content:center; gap:clamp(14px,2vh,26px);">
+        <div style="display:flex; flex-direction:column; gap:clamp(6px,1vh,12px);">
+          <span class="eyebrow">03 · Bản đồ năng lực</span>
+          <h2>Đừng học AI lan man — hãy đi theo đúng 4 tầng</h2>
+        </div>
+
+        <div class="four-col" style="font-size:clamp(22px,1.95vw,38px); line-height:1.32;">
+          <article class="card slide-surface" style="padding:clamp(16px,1.7vw,28px); display:flex; flex-direction:column; justify-content:space-between; gap:clamp(10px,1.4vh,16px);">
+            <div style="display:flex; flex-direction:column; gap:6px;">
+              <span class="caption" style="color:var(--soft); font-weight:600; font-size:clamp(20px,1.5vw,28px);">Tầng 1</span>
+              <h3 style="font-size:clamp(26px,2.2vw,40px);">AI trên Web</h3>
+              <p style="color:var(--soft);">Tra cứu, hỏi đáp, đọc tài liệu. <span style="color:var(--ink);">Phải vững trước.</span></p>
+            </div>
+            <span class="caption" style="color:#9ad5bb; font-size:clamp(20px,1.5vw,28px);">Nền tảng</span>
+          </article>
+
+          <article class="card slide-surface" style="padding:clamp(16px,1.7vw,28px); display:flex; flex-direction:column; justify-content:space-between; gap:clamp(10px,1.4vh,16px);">
+            <div style="display:flex; flex-direction:column; gap:6px;">
+              <span class="caption" style="color:var(--soft); font-weight:600; font-size:clamp(20px,1.5vw,28px);">Tầng 2</span>
+              <h3 style="font-size:clamp(26px,2.2vw,40px);">AI ở Local</h3>
+              <p style="color:var(--soft);">Kéo AI xuống máy, làm việc trực tiếp trên file &amp; folder.</p>
+            </div>
+            <span class="caption" style="color:#9ad5bb; font-size:clamp(20px,1.5vw,28px);">Tăng lực làm việc</span>
+          </article>
+
+          <article class="card-accent slide-surface" style="padding:clamp(16px,1.7vw,28px); display:flex; flex-direction:column; justify-content:space-between; gap:clamp(10px,1.4vh,16px);">
+            <div style="display:flex; flex-direction:column; gap:6px;">
+              <span class="caption" style="color:var(--accent); font-weight:600; font-size:clamp(20px,1.5vw,28px);">Tầng 3</span>
+              <h3 style="font-size:clamp(26px,2.2vw,40px);">Vibe Coding</h3>
+              <p style="color:var(--ink);">Tự xây sản phẩm, web, công cụ mới từ ý tưởng.</p>
+            </div>
+            <span class="caption" style="color:var(--accent); font-size:clamp(20px,1.5vw,28px);">Kỹ năng tương lai</span>
+          </article>
+
+          <article class="card-accent slide-surface" style="padding:clamp(16px,1.7vw,28px); display:flex; flex-direction:column; justify-content:space-between; gap:clamp(10px,1.4vh,16px);">
+            <div style="display:flex; flex-direction:column; gap:6px;">
+              <span class="caption" style="color:var(--accent); font-weight:600; font-size:clamp(20px,1.5vw,28px);">Tầng 4</span>
+              <h3 style="font-size:clamp(26px,2.2vw,40px);">Trợ lý AI 24/7</h3>
+              <p style="color:var(--ink);">Xây AI Agent tự vận hành việc định kỳ, tự chủ dữ liệu.</p>
+            </div>
+            <span class="caption" style="color:var(--accent); font-size:clamp(20px,1.5vw,28px);">Kỹ năng tương lai</span>
+          </article>
+        </div>
+
+        <div class="prompt-bar">
+          <span class="prompt-tag">Hỏi cả phòng</span>
+          <span>Nhìn vào 4 tầng này, bạn thấy mình đang đứng ở tầng nào — và muốn lên tầng nào tiếp theo?</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 5: TẦNG 1 — TRA CỨU TRÊN WEB ============ -->
+    <section class="slide">
+      <div class="slide-content" style="justify-content:center; gap:clamp(18px,2.8vh,34px);">
+        <div style="display:flex; flex-direction:column; gap:clamp(8px,1.2vh,14px);">
+          <span class="eyebrow">04 · Tầng 1 · AI trên Web</span>
+          <h2>Làm chủ bản Web trước khi chạm vào công cụ phức tạp</h2>
+        </div>
+
+        <div class="two-col text-dense">
+          <article class="card slide-surface" style="display:flex; flex-direction:column; gap:clamp(14px,1.8vh,22px);">
+            <h3>1. Học cách Prompting</h3>
+            <ul class="accent-dots">
+              <li>Biết cách <span class="hl-heading">đặt câu hỏi rõ ràng</span> thay vì hỏi vu vơ.</li>
+              <li>Biết gắn bối cảnh, vai trò và tiêu chuẩn đầu ra mong muốn.</li>
+            </ul>
+          </article>
+
+          <article class="card slide-surface" style="display:flex; flex-direction:column; gap:clamp(14px,1.8vh,22px);">
+            <h3>2. Thuần thục công cụ tra cứu</h3>
+            <ul>
+              <li><span class="hl-heading">Gemini / ChatGPT / Claude:</span> hỏi đáp, phân tích, phản biện nhanh.</li>
+              <li><span class="hl">Google NotebookLM:</span> nạp trực tiếp tài liệu của mình vào để đọc, hỏi và học sâu.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="prompt-bar">
+          <span class="prompt-tag">Hỏi cả phòng</span>
+          <span>Công cụ AI nào bạn mở nhiều nhất mỗi tuần, và câu hỏi gần nhất bạn hỏi nó là gì?</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 6: TẦNG 2 — KÉO AI VỀ LOCAL ============ -->
+    <section class="slide">
+      <div class="slide-content" style="justify-content:center; gap:clamp(18px,2.8vh,34px);">
+        <div style="display:flex; flex-direction:column; gap:clamp(8px,1.2vh,14px);">
+          <span class="eyebrow">05 · Tầng 2 · Kéo AI về Local</span>
+          <h2>Cài AI xuống máy để làm việc trực tiếp trên dữ liệu thật</h2>
+        </div>
+
+        <div class="two-col text-dense">
+          <article class="card slide-surface" style="display:flex; flex-direction:column; gap:clamp(14px,1.8vh,22px);">
+            <h3>Coding Agent giờ không chỉ để code</h3>
+            <ul>
+              <li>Đọc, tổng hợp, soạn thảo và xử lý hàng loạt file ngay trên máy tính.</li>
+              <li>Mạnh và sát việc hơn rất nhiều so với copy-paste từng đoạn lên web.</li>
+            </ul>
+          </article>
+
+          <article class="card-accent slide-surface" style="display:flex; flex-direction:column; gap:clamp(14px,1.8vh,22px);">
+            <h3 style="color:var(--accent);">Điều kiện bắt buộc</h3>
+            <ul class="accent-dots">
+              <li>Phải biết <span class="hl-heading">tổ chức folder &amp; quản lý file</span> gọn gàng trên máy.</li>
+              <li>Folder lộn xộn → AI không hiểu bối cảnh, không làm thay được.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="prompt-bar">
+          <span class="prompt-tag">Hỏi cả phòng</span>
+          <span>Vì sao việc cho AI truy cập thẳng vào folder trên máy lại quan trọng hơn cách làm trên web là đẩy từng file lên?</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 7: CHỐNG THỐI NÃO ============ -->
+    <section class="slide">
+      <div class="slide-content" style="justify-content:center; gap:clamp(18px,2.8vh,34px);">
+        <div style="display:flex; flex-direction:column; gap:clamp(8px,1.2vh,14px);">
+          <span class="eyebrow">06 · Chốt chặn tư duy</span>
+          <h2>Để AI viết hộ từ đầu đến cuối là cách nhanh nhất để "thối não"</h2>
+        </div>
+
+        <div class="two-col text-dense">
+          <article class="card slide-surface" style="display:flex; flex-direction:column; gap:clamp(12px,1.6vh,20px);">
+            <span class="caption" style="color:var(--soft);">Cách dễ làm mất tư duy</span>
+            <h3>AI viết trước → mình đọc lướt</h3>
+            <p style="color:var(--soft);">Nhanh trước mắt, nhưng dần mất khả năng lập luận và giọng nói của chính mình.</p>
+          </article>
+
+          <article class="card-accent slide-surface" style="display:flex; flex-direction:column; gap:clamp(12px,1.6vh,20px);">
+            <span class="caption" style="color:var(--accent); font-weight:600;">Nguyên tắc chống thối não</span>
+            <h3>Mình tự viết trước → AI vào sau</h3>
+            <p>Ngồi tự viết thật nhiều để rèn mạch nghĩ. Chỉ đưa AI vào sau để <span class="hl-heading">phản biện, gọt chữ, mở rộng.</span></p>
+          </article>
+        </div>
+
+        <div class="prompt-bar">
+          <span class="prompt-tag">Hỏi cả phòng</span>
+          <span>Có lần nào bạn đọc lại đoạn AI viết hộ mà thấy… nghe rất hay nhưng chẳng giống mình chút nào không?</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 9: OBSIDIAN ============ -->
+    <section class="slide">
+      <div class="slide-content" style="justify-content:center; gap:clamp(18px,2.8vh,34px);">
+        <div style="display:flex; flex-direction:column; gap:clamp(8px,1.2vh,14px);">
+          <span class="eyebrow eyebrow-sage">Công cụ gợi ý · Tự viết &amp; Lưu tri thức</span>
+          <h2>Dùng Obsidian để viết — rồi mới để AI cộng hưởng</h2>
+        </div>
+
+        <div class="card slide-surface" style="display:flex; flex-direction:column; gap:clamp(14px,2vh,24px);">
+          <ul class="accent-dots text-dense">
+            <li><span class="hl-heading">Tự viết không cần AI:</span> ghi chép dạng file Markdown ngay trên máy, hoàn toàn thuộc về bạn.</li>
+            <li><span class="hl-heading">Nối thẳng với Tầng 2 (Local AI):</span> kho ghi chú sạch sẽ trở thành "bộ não thứ hai" để AI đọc khi cần.</li>
+          </ul>
+        </div>
+
+        <a class="course-link-card" href="https://iqplus.education/vi/course/obsidian-second-brain-cung-ai" target="_blank" rel="noopener noreferrer">
+          <div style="display:flex; flex-direction:column; gap:6px;">
+            <span class="caption" style="color:var(--accent); font-weight:700;">Lớp học chuyên sâu · Tự viết &amp; xây hệ thống</span>
+            <span style="font-size:clamp(26px,2.2vw,38px); font-weight:700;">Obsidian Second Brain cùng AI</span>
+            <span class="caption" style="color:var(--heading); text-decoration:underline;">iqplus.education/vi/course/obsidian-second-brain-cung-ai</span>
+          </div>
+          <span style="font-size:clamp(34px,3vw,52px); color:var(--accent); font-weight:700; flex:none;">&nearr;</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 10: TẦNG 3 — VIBE CODING ============ -->
+    <section class="slide">
+      <div class="slide-content" style="justify-content:center; gap:clamp(18px,2.8vh,34px);">
+        <div style="display:flex; flex-direction:column; gap:clamp(8px,1.2vh,14px);">
+          <span class="eyebrow eyebrow-accent">07 · Tầng 3 · Kỹ năng tương lai</span>
+          <h2>Vibe Coding: tự biến ý tưởng thành sản phẩm mới</h2>
+        </div>
+
+        <div class="two-col text-dense">
+          <article class="card slide-surface" style="display:flex; flex-direction:column; gap:clamp(14px,1.8vh,22px);">
+            <h3>Làm được gì?</h3>
+            <ul>
+              <li>Tự tạo web, công cụ nội bộ, sản phẩm thử nghiệm mà không cần chờ đội dev.</li>
+              <li>Rút ngắn khoảng cách từ "có ý tưởng" đến "có sản phẩm chạy thật".</li>
+            </ul>
+          </article>
+
+          <article class="card-alt slide-surface" style="display:flex; flex-direction:column; gap:clamp(14px,1.8vh,22px);">
+            <h3 style="color:var(--accent);">Điểm cốt lõi</h3>
+            <ul class="accent-dots">
+              <li>AI viết code rất nhanh, nhưng <span class="hl-heading">tư duy sản phẩm</span> quyết định sản phẩm có dùng được hay không.</li>
+              <li>Khóa <span class="hl-heading">Vibe Coding</span> của mình tập trung vào đúng phần nền tảng này.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="prompt-bar">
+          <span class="prompt-tag">Hỏi cả phòng</span>
+          <span>Trong công việc hằng ngày, có công cụ nhỏ nào bạn từng ước "giá mà có cái app làm hộ việc này" không?</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 11: TẦNG 4 — TRỢ LÝ AI 24/7 ============ -->
+    <section class="slide">
+      <div class="slide-content" style="justify-content:center; gap:clamp(18px,2.8vh,34px);">
+        <div style="display:flex; flex-direction:column; gap:clamp(8px,1.2vh,14px);">
+          <span class="eyebrow eyebrow-accent">08 · Tầng 4 · Kỹ năng tương lai</span>
+          <h2>Xây Trợ lý AI chạy 24/7 — tự chủ thay vì phụ thuộc</h2>
+        </div>
+
+        <div class="two-col text-dense">
+          <article class="card slide-surface" style="display:flex; flex-direction:column; gap:clamp(14px,1.8vh,22px);">
+            <h3>Bức tranh thị trường</h3>
+            <ul>
+              <li>AI đang chuyển từ "chờ mình hỏi" sang <span class="hl-heading">tự chạy việc 24/7</span>.</li>
+              <li>Mọi ông lớn công nghệ đều đang đua làm trợ lý riêng — bạn nên bắt đầu nghiên cứu dần.</li>
+            </ul>
+          </article>
+
+          <article class="card-accent slide-surface" style="display:flex; flex-direction:column; gap:clamp(14px,1.8vh,22px);">
+            <h3 style="color:var(--accent);">Con đường tự chủ</h3>
+            <ul class="accent-dots">
+              <li>Tự xây trợ lý riêng theo quy trình của mình, <span class="hl-heading">không phụ thuộc vào ông lớn nào.</span></li>
+              <li>Mình cũng có lớp hướng dẫn tự dựng hệ thống <span class="hl-heading">Trợ lý AI 24/7</span> cho người muốn đi sâu.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="prompt-bar">
+          <span class="prompt-tag">Hỏi cả phòng</span>
+          <span>Nếu có một trợ lý chạy 24/7 không biết mệt, việc lặp đi lặp lại nào bạn muốn giao đầu tiên?</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 12: TỔNG KẾT TỪ KHÓA ============ -->
+    <section class="slide">
+      <div class="slide-content" style="justify-content:center; gap:clamp(20px,3vh,36px);">
+        <div style="display:flex; flex-direction:column; gap:clamp(8px,1.2vh,14px);">
+          <span class="eyebrow">09 · Bản đồ từ khóa mang về</span>
+          <h2>6 từ khóa để bạn tự đào sâu sau buổi hôm nay</h2>
+        </div>
+
+        <div class="three-col text-dense">
+          <article class="card slide-surface" style="display:flex; flex-direction:column; gap:8px;">
+            <h3 style="color:var(--accent);">1. Prompting</h3>
+            <p style="color:var(--soft);">Đặt câu hỏi &amp; đưa bối cảnh rõ ràng.</p>
+          </article>
+
+          <article class="card slide-surface" style="display:flex; flex-direction:column; gap:8px;">
+            <h3 style="color:var(--accent);">2. NotebookLM</h3>
+            <p style="color:var(--soft);">Nạp tài liệu vào đọc &amp; nghiên cứu sâu.</p>
+          </article>
+
+          <article class="card slide-surface" style="display:flex; flex-direction:column; gap:8px;">
+            <h3 style="color:var(--accent);">3. Local AI</h3>
+            <p style="color:var(--soft);">Coding Agent + tổ chức folder/file sạch.</p>
+          </article>
+
+          <article class="card slide-surface" style="display:flex; flex-direction:column; gap:8px;">
+            <h3 style="color:#9ad5bb;">4. Obsidian</h3>
+            <p style="color:var(--soft);">Tự viết trước để chống "thối não".</p>
+          </article>
+
+          <article class="card slide-surface" style="display:flex; flex-direction:column; gap:8px;">
+            <h3 style="color:#9ad5bb;">5. Vibe Coding</h3>
+            <p style="color:var(--soft);">Tự xây sản phẩm mới từ ý tưởng.</p>
+          </article>
+
+          <article class="card slide-surface" style="display:flex; flex-direction:column; gap:8px;">
+            <h3 style="color:#9ad5bb;">6. AI Agent 24/7</h3>
+            <p style="color:var(--soft);">Tự xây trợ lý riêng, không phụ thuộc.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 13: THÔNG ĐIỆP CHỐT ============ -->
+    <section class="slide">
+      <div class="slide-content" style="align-items:center; justify-content:center; text-align:center; gap:clamp(24px,3.6vh,44px);">
+        <div class="accent-rule"></div>
+        <h1 style="font-size:clamp(46px,4.8vw,78px); max-width:19em; line-height:1.22; font-weight:600;">
+          Học AI hiệu quả không phải là đuổi theo 100 công cụ mới — mà là đi chắc từng tầng, và <span class="hl">giữ quyền tư duy ở phía mình.</span>
+        </h1>
+        <p class="caption">Quang Nguyễn · The1ight</p>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 13: CÁC KHÓA HỌC ĐỒNG HÀNH ============ -->
+    <section class="slide">
+      <div class="slide-content" style="justify-content:center; gap:clamp(18px,2.8vh,34px);">
+        <div style="display:flex; flex-direction:column; gap:clamp(8px,1.2vh,14px);">
+          <span class="eyebrow eyebrow-accent">Đi sâu hơn cùng mình</span>
+          <h2>3 chương trình thực chiến theo đúng lộ trình vừa chia sẻ</h2>
+        </div>
+
+        <div class="three-col" style="font-size:clamp(22px,1.9vw,36px); line-height:1.35;">
+          <a class="card-accent slide-surface course-tile" href="https://the1ight.com/vibe-coding-for-newbie/" target="_blank" rel="noopener noreferrer" style="padding:clamp(20px,2vw,34px);">
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              <span class="caption" style="color:var(--accent); font-weight:700; font-size:clamp(20px,1.5vw,28px);">Tầng 3 · The1ight</span>
+              <h3 style="font-size:clamp(26px,2.2vw,40px);">Tư duy sản phẩm khi Vibe Code</h3>
+              <p style="color:var(--soft);">Tự xây sản phẩm thật từ ý tưởng — nắm chắc tư duy sản phẩm thay vì chỉ sinh code.</p>
+            </div>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; border-top:1px solid var(--border); padding-top:14px;">
+              <span class="caption" style="color:var(--heading); text-decoration:underline; font-size:clamp(18px,1.35vw,24px); word-break:break-word;">the1ight.com/vibe-coding-for-newbie</span>
+              <span style="color:var(--accent); font-weight:700; flex:none;">&nearr;</span>
+            </div>
+          </a>
+
+          <a class="card-accent slide-surface course-tile" href="https://the1ight.com/khoa-hoc-mobile-agent-101/" target="_blank" rel="noopener noreferrer" style="padding:clamp(20px,2vw,34px);">
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              <span class="caption" style="color:var(--accent); font-weight:700; font-size:clamp(20px,1.5vw,28px);">Tầng 4 · The1ight</span>
+              <h3 style="font-size:clamp(26px,2.2vw,40px);">Xây Trợ lý AI Agent 24/7</h3>
+              <p style="color:var(--soft);">Tự dựng trợ lý AI chạy việc 24/7 theo quy trình riêng, không phụ thuộc ông lớn.</p>
+            </div>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; border-top:1px solid var(--border); padding-top:14px;">
+              <span class="caption" style="color:var(--heading); text-decoration:underline; font-size:clamp(18px,1.35vw,24px); word-break:break-word;">the1ight.com/khoa-hoc-mobile-agent-101</span>
+              <span style="color:var(--accent); font-weight:700; flex:none;">&nearr;</span>
+            </div>
+          </a>
+
+          <a class="card slide-surface course-tile" href="https://iqplus.education/vi/course/obsidian-second-brain-cung-ai" target="_blank" rel="noopener noreferrer" style="padding:clamp(20px,2vw,34px); border-color:rgba(78,135,112,.65);">
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              <span class="caption" style="color:#9ad5bb; font-weight:700; font-size:clamp(20px,1.5vw,28px);">Chống thối não · IQPlus</span>
+              <h3 style="font-size:clamp(26px,2.2vw,40px);">Obsidian — Bộ não thứ hai</h3>
+              <p style="color:var(--soft);">Tự viết, tổ chức tri thức trên máy và kết hợp AI để giữ quyền tư duy ở phía mình.</p>
+            </div>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; border-top:1px solid var(--border); padding-top:14px;">
+              <span class="caption" style="color:var(--heading); text-decoration:underline; font-size:clamp(18px,1.35vw,24px); word-break:break-word;">iqplus.education/vi/course/obsidian-second-brain-cung-ai</span>
+              <span style="color:#9ad5bb; font-weight:700; flex:none;">&nearr;</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 14: Q&A ============ -->
+    <section class="slide">
+      <div class="slide-content" style="justify-content:space-between;">
+        <div>
+          <span class="eyebrow eyebrow-accent">Phần cuối · 20 phút</span>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:clamp(18px,2.8vh,34px); max-width:24em;">
+          <h1 style="font-size:clamp(64px,7.5vw,120px);">Q&amp;A</h1>
+          <p class="lead">
+            Bạn đang đứng ở tầng nào, và đang kẹt ở đâu? Cứ hỏi thẳng bài toán thực tế của bạn nhé.
+          </p>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:24px; border-top:1px solid var(--border); padding-top:clamp(16px,2vh,26px);">
+          <p class="caption" style="color:var(--heading);">Cảm ơn mọi người đã lắng nghe</p>
+          <p class="caption">the1ight.com</p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <nav id="nav">
+    <button id="prev" aria-label="Slide trước">&larr; Trước</button>
+    <div id="dots"></div>
+    <span id="counter"></span>
+    <button id="next" aria-label="Slide sau">Sau &rarr;</button>
+  </nav>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const dotsBox = document.getElementById('dots');
+    const counter = document.getElementById('counter');
+    const prevBtn = document.getElementById('prev');
+    const nextBtn = document.getElementById('next');
+    let current = slides.findIndex(s => s.classList.contains('active'));
+    const hashNum = parseInt(location.hash.replace('#', ''), 10);
+    if (!isNaN(hashNum) && hashNum >= 1 && hashNum <= slides.length) current = hashNum - 1;
+    if (current < 0) current = 0;
+
+    slides.forEach((_, i) => {
+      const d = document.createElement('button');
+      d.className = 'dot';
+      d.setAttribute('aria-label', 'Slide ' + (i + 1));
+      d.addEventListener('click', () => go(i));
+      dotsBox.appendChild(d);
+    });
+    const dots = Array.from(dotsBox.children);
+
+    function render() {
+      slides.forEach((s, i) => s.classList.toggle('active', i === current));
+      dots.forEach((d, i) => d.classList.toggle('active', i === current));
+      counter.textContent = (current + 1) + ' / ' + slides.length;
+      prevBtn.disabled = current === 0;
+      nextBtn.disabled = current === slides.length - 1;
+    }
+    function go(i) { current = Math.max(0, Math.min(slides.length - 1, i)); render(); }
+
+    prevBtn.addEventListener('click', () => go(current - 1));
+    nextBtn.addEventListener('click', () => go(current + 1));
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); go(current + 1); }
+      else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(current - 1); }
+      else if (e.key === 'Home') go(0);
+      else if (e.key === 'End') go(slides.length - 1);
+    });
+
+    render();
+  </script>
+</body>
+</html>
