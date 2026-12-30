@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Briefing Website — Workshop & Khóa Học AI Agent Làm Video | The1ight</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&family=STIX+Two+Text:ital,wght@0,600;1,600&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--background, #0f2428);
+      color: var(--foreground, #f7f2df);
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-size: 14.5px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .t1-brief {
+      --t1-bg: #16343A;
+      --t1-bg-deep: #11262B;
+      --t1-card: #1D4149;
+      --t1-card-2: #18383F;
+      --t1-border: #33555D;
+      --t1-border-soft: rgba(247, 242, 223, 0.14);
+      --t1-text: #F7F2DF;
+      --t1-text-2: #D8E0DF;
+      --t1-muted: #9DB3B8;
+      --t1-gold: #FFD94C;
+      --t1-gold-soft: rgba(255, 217, 76, 0.14);
+      --t1-teal: #1F8798;
+      --t1-teal-soft: rgba(31, 135, 152, 0.22);
+      --t1-ok: #6AD4AF;
+      --t1-ok-soft: rgba(106, 212, 175, 0.14);
+      --t1-warn: #F7B955;
+      --t1-warn-soft: rgba(247, 185, 85, 0.16);
+      --t1-todo: #F77E7E;
+      --t1-todo-soft: rgba(247, 126, 126, 0.14);
+      --t1-r: 14px;
+      --t1-r-sm: 9px;
+
+      background: var(--t1-bg);
+      color: var(--t1-text);
+      max-width: 1080px;
+      margin: 24px auto;
+      padding: 24px 26px 32px;
+      border-radius: 16px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+    }
+
+    /* Top Header */
+    .t1-hero {
+      background: linear-gradient(135deg, #11262B 0%, #1D4149 60%, #194A54 100%);
+      border: 1px solid var(--t1-border);
+      border-radius: var(--t1-r);
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+    .t1-hero::after {
+      content: "";
+      position: absolute;
+      right: -40px;
+      top: -40px;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,217,76,0.16) 0%, rgba(255,217,76,0) 70%);
+      pointer-events: none;
+    }
+    .t1-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--t1-gold);
+      background: var(--t1-gold-soft);
+      border: 1px solid rgba(255, 217, 76, 0.32);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .t1-hero h1 {
+      margin: 0 0 8px;
+      font-family: "Space Grotesk", "Inter", sans-serif;
+      font-size: 24px;
+      line-height: 1.25;
+      color: var(--t1-text);
+    }
+    .t1-hero h1 span {
+      color: var(--t1-gold);
+    }
+    .t1-hero-sub {
+      margin: 0 0 16px;
+      color: var(--t1-text-2);
+      font-size: 14px;
+      max-width: 820px;
+    }
+    .t1-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+    }
+    .t1-meta-item {
+      background: rgba(17, 38, 43, 0.65);
+      border: 1px solid var(--t1-border-soft);
+      border-radius: var(--t1-r-sm);
+      padding: 10px 12px;
+    }
+    .t1-meta-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--t1-muted);
+      margin-bottom: 2px;
+    }
+    .t1-meta-val {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--t1-text);
+    }
+    .t1-meta-val strong { color: var(--t1-gold); }
+
+    /* Navigation Tabs */
+    .t1-nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+      padding: 8px;
+      background: var(--t1-bg-deep);
+      border: 1px solid var(--t1-border);
+      border-radius: var(--t1-r);
+    }
+    .t1-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .t1-tab {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--t1-muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 13px;
+      border-radius: var(--t1-r-sm);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .t1-tab:hover {
+      color: var(--t1-text);
+      background: rgba(255, 255, 255, 0.06);
+    }
+    .t1-tab.is-active {
+      background: var(--t1-gold);
+      color: #11262B;
+      border-color: var(--t1-gold);
+    }
+    .t1-util-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .t1-btn-sm {
+      appearance: none;
+      border: 1px solid var(--t1-border);
+      background: var(--t1-card);
+      color: var(--t1-text);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 11px;
+      border-radius: var(--t1-r-sm);
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .t1-btn-sm:hover {
+      background: #234f59;
+      border-color: var(--t1-gold);
+    }
+
+    /* Panels */
+    .t1-panel { display: none; }
+    .t1-panel.is-active { display: block; }
+    .t1-brief.show-all .t1-panel {
+      display: block;
+      margin-bottom: 28px;
+      padding-bottom: 24px;
+      border-bottom: 2px dashed var(--t1-border);
+    }
+
+    /* Headings & Cards */
+    .t1-sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 22px 0 12px;
+    }
+    .t1-sec-head:first-child { margin-top: 4px; }
+    .t1-sec-title {
+      margin: 0;
+      font-family: "Space Grotesk", "Inter", sans-serif;
+      font-size: 17.5px;
+      color: var(--t1-text);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .t1-sec-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 26px;
+      height: 26px;
+      padding: 0 7px;
+      border-radius: 7px;
+      background: var(--t1-gold-soft);
+      color: var(--t1-gold);
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid rgba(255, 217, 76, 0.3);
+    }
+
+    .t1-card {
+      background: var(--t1-card);
+      border: 1px solid var(--t1-border);
+      border-radius: var(--t1-r);
+      padding: 16px 18px;
+      margin-bottom: 14px;
+    }
+    .t1-card-deep {
+      background: var(--t1-bg-deep);
+      border: 1px solid var(--t1-border);
+      border-radius: var(--t1-r);
+      padding: 16px 18px;
+      margin-bottom: 14px;
+    }
+    .t1-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .t1-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    /* Badges */
+    .t1-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .t1-badge--ok { background: var(--t1-ok-soft); color: var(--t1-ok); border: 1px solid rgba(106,212,175,0.3); }
+    .t1-badge--gold { background: var(--t1-gold-soft); color: var(--t1-gold); border: 1px solid rgba(255,217,76,0.35); }
+    .t1-badge--warn { background: var(--t1-warn-soft); color: var(--t1-warn); border: 1px solid rgba(247,185,85,0.35); }
+    .t1-badge--todo { background: var(--t1-todo-soft); color: var(--t1-todo); border: 1px solid rgba(247,126,126,0.35); }
+    .t1-badge--teal { background: var(--t1-teal-soft); color: #7EE3F3; border: 1px solid rgba(126,227,243,0.3); }
+
+    /* Funnel Visual */
+    .t1-funnel {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 12px;
+      margin: 12px 0;
+    }
+    .t1-funnel-step {
+      background: var(--t1-bg-deep);
+      border: 1px solid var(--t1-border);
+      border-top: 3px solid var(--t1-gold);
+      border-radius: var(--t1-r-sm);
+      padding: 13px 14px;
+    }
+    .t1-funnel-step .step-tag {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--t1-gold);
+      letter-spacing: 0.06em;
+      margin-bottom: 4px;
+    }
+    .t1-funnel-step h4 {
+      margin: 0 0 6px;
+      font-size: 14px;
+      color: var(--t1-text);
+    }
+    .t1-funnel-step p {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--t1-text-2);
+    }
+
+    /* Wireframe Section Block */
+    .t1-wf {
+      background: var(--t1-card-2);
+      border: 1px solid var(--t1-border);
+      border-radius: var(--t1-r);
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+    .t1-wf-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 12px 16px;
+      background: rgba(17, 38, 43, 0.72);
+      border-bottom: 1px solid var(--t1-border-soft);
+    }
+    .t1-wf-title {
+      font-family: "Space Grotesk", "Inter", sans-serif;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--t1-text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .t1-wf-body {
+      padding: 15px 16px;
+    }
+    .t1-copy-box {
+      background: rgba(17, 38, 43, 0.55);
+      border: 1px solid var(--t1-border-soft);
+      border-left: 3px solid var(--t1-gold);
+      border-radius: var(--t1-r-sm);
+      padding: 12px 14px;
+      margin: 8px 0 10px;
+      font-size: 13.5px;
+      color: var(--t1-text);
+    }
+    .t1-copy-box h4 {
+      margin: 0 0 6px;
+      font-size: 16px;
+      line-height: 1.35;
+      color: var(--t1-gold);
+    }
+    .t1-copy-box p { margin: 0 0 8px; }
+    .t1-copy-box p:last-child { margin-bottom: 0; }
+    .t1-copy-box ul { margin: 6px 0 0; padding-left: 18px; }
+    .t1-copy-box li { margin-bottom: 4px; }
+
+    .t1-note {
+      font-size: 12.5px;
+      color: var(--t1-muted);
+      background: rgba(31, 135, 152, 0.14);
+      border: 1px dashed rgba(126, 227, 243, 0.35);
+      border-radius: var(--t1-r-sm);
+      padding: 9px 12px;
+      margin-top: 8px;
+    }
+    .t1-note strong { color: #8BE7F5; }
+
+    .t1-placeholder {
+      background: rgba(247, 185, 85, 0.1);
+      border: 1.5px dashed var(--t1-warn);
+      border-radius: var(--t1-r-sm);
+      padding: 12px 14px;
+      margin: 8px 0;
+      font-size: 13px;
+      color: #FCE2B3;
+    }
+    .t1-placeholder strong { color: var(--t1-warn); }
+
+    /* Tables */
+    .t1-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--t1-border);
+      border-radius: var(--t1-r-sm);
+      margin: 10px 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--t1-border-soft);
+      vertical-align: top;
+    }
+    th {
+      background: var(--t1-bg-deep);
+      color: var(--t1-gold);
+      font-weight: 700;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:nth-child(even) td { background: rgba(17, 38, 43, 0.25); }
+
+    /* Swatches */
+    .t1-swatches {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .t1-swatch {
+      background: var(--t1-bg-deep);
+      border: 1px solid var(--t1-border-soft);
+      border-radius: var(--t1-r-sm);
+      padding: 9px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .t1-swatch-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      border: 1px solid rgba(255,255,255,0.2);
+      flex-shrink: 0;
+    }
+    .t1-swatch-info { font-size: 12px; line-height: 1.3; }
+    .t1-swatch-info code { color: var(--t1-gold); font-size: 11.5px; }
+
+    /* Checklist */
+    .t1-check-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .t1-check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--t1-border-soft);
+    }
+    .t1-check-item:last-child { border-bottom: none; }
+    .t1-check-item input[type="checkbox"] {
+      margin-top: 3px;
+      width: 16px;
+      height: 16px;
+      accent-color: var(--t1-gold);
+      cursor: pointer;
+    }
+    .t1-check-item.is-done label {
+      text-decoration: line-through;
+      color: var(--t1-muted);
+    }
+
+    a { color: var(--t1-gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code {
+      background: rgba(17, 38, 43, 0.75);
+      border: 1px solid var(--t1-border-soft);
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 12px;
+      color: #FFE47A;
+    }
+
+    .t1-footer {
+      margin-top: 20px;
+      padding-top: 12px;
+      border-top: 1px solid var(--t1-border-soft);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--t1-muted);
+    }
+
+    @media print {
+      .t1-nav-bar, .t1-btn-sm { display: none !important; }
+      .t1-panel { display: block !important; page-break-after: always; }
+    }
+  </style>
+</head>
+<body>
+  <div class="t1-brief" id="briefRoot">
+    <!-- HEADER -->
+    <header class="t1-hero">
+      <div class="t1-eyebrow">THE1IGHT · WEBSITE &amp; COPY BRIEFING CHO THÁI</div>
+      <h1>Hệ Thống 2 Trang Bán Hàng: <span>AI Agent Làm Video</span></h1>
+      <p class="t1-hero-sub">
+        Tài liệu bàn giao trọn bộ (Định vị thông điệp · Wireframe từng section · Copywriting chuẩn style The1ight · Khung Placeholder &amp; Checklist Asset) để Thái dựng đồng bộ <strong>Trang 1: Workshop trước Tết</strong> và <strong>Trang 2: Khóa chính 6 buổi Batch 1 (sau Tết)</strong> trên WordPress + Elementor + WooCommerce.
+      </p>
+      <div class="t1-meta-grid">
+        <div class="t1-meta-item">
+          <div class="t1-meta-label">Ưu tiên 1 · Workshop Phễu</div>
+          <div class="t1-meta-val"><strong>Sáng T7, 16/01/2027</strong> · ~200k (Thái chốt)</div>
+        </div>
+        <div class="t1-meta-item">
+          <div class="t1-meta-label">Ưu tiên 2 · Khóa Chính Batch 1</div>
+          <div class="t1-meta-val"><strong>5.000.000đ</strong> (Tiên phong) · Sau Tết 2027</div>
+        </div>
+        <div class="t1-meta-item">
+          <div class="t1-meta-label">Giảng viên &amp; Bảo chứng</div>
+          <div class="t1-meta-val">Anh Ninh (AI Lab) · Vinh · Nguyễn Nhất Quang</div>
+        </div>
+        <div class="t1-meta-item">
+          <div class="t1-meta-label">Chính sách an tâm</div>
+          <div class="t1-meta-val">Học lại miễn phí khóa sau · Hoàn tiền 14 ngày</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- NAV TABS -->
+    <nav class="t1-nav-bar" aria-label="Điều hướng tài liệu briefing">
+      <div class="t1-tabs" role="tablist">
+        <button class="t1-tab is-active" role="tab" data-tab="overview">1. Chiến lược &amp; Brand System</button>
+        <button class="t1-tab" role="tab" data-tab="workshop">2. Trang Workshop (16/01)</button>
+        <button class="t1-tab" role="tab" data-tab="course">3. Trang Khóa Chính (6 Buổi)</button>
+        <button class="t1-tab" role="tab" data-tab="handoff">4. Tham chiếu Ads/LP &amp; Checklist</button>
+      </div>
+      <div class="t1-util-actions">
+        <button class="t1-btn-sm" id="toggleAllBtn" type="button">Xem tất cả 4 phần</button>
+      </div>
+    </nav>
+
+    <!-- ==================== TAB 1: OVERVIEW ==================== -->
+    <section class="t1-panel is-active" id="tab-overview">
+      <div class="t1-sec-head">
+        <h2 class="t1-sec-title"><span class="t1-sec-num">01</span> Kiến trúc phễu 2 trang &amp; Thứ tự triển khai</h2>
+        <span class="t1-badge t1-badge--gold">Dựng Trang 1 trước → Trang 2 nối tiếp</span>
+      </div>
+
+      <div class="t1-funnel">
+        <div class="t1-funnel-step">
+          <div class="step-tag">Bước 1 · Kéo quan tâm</div>
+          <h4>Clip Before-After + Cộng đồng</h4>
+          <p>Quang đăng clip mẫu đa phong cách (1 đoạn quay 40s → 5 phong cách) vào cộng đồng The1ight &amp; Facebook/Threads.</p>
+        </div>
+        <div class="t1-funnel-step">
+          <div class="step-tag">Bước 2 · Trang 1 (Ưu tiên)</div>
+          <h4>Landing Page Workshop 16/01</h4>
+          <p>Thu phí nhẹ (~200.000đ, Thái chốt) để lọc người quan tâm thật. Mua vé qua WooCommerce → Email tự động + Link Zalo.</p>
+        </div>
+        <div class="t1-funnel-step">
+          <div class="step-tag">Bước 3 · Trải nghiệm 60p</div>
+          <h4>Workshop Sáng T7, 16/01</h4>
+          <p>Anh Ninh demo &amp; hướng dẫn thực hành trực tiếp ra MP4. Cuối buổi Quang giới thiệu lộ trình học bài bản 6 buổi.</p>
+        </div>
+        <div class="t1-funnel-step">
+          <div class="step-tag">Bước 4 · Trang 2 (Chốt lớp)</div>
+          <h4>Landing Page Khóa Chính 6 Buổi</h4>
+          <p>Mở đăng ký Batch 1 tiên phong giá <strong>5.000.000đ</strong> (rẻ nhất cho cộng đồng The1ight). Khai giảng sau Tết Nguyên Đán 2027.</p>
+        </div>
+      </div>
+
+      <div class="t1-sec-head">
+        <h2 class="t1-sec-title"><span class="t1-sec-num">02</span> Định vị &amp; Thông điệp bán hàng (Style The1ight)</h2>
+      </div>
+
+      <div class="t1-grid-2">
+        <div class="t1-card">
+          <div style="margin-bottom:8px;"><span class="t1-badge t1-badge--gold">Thông điệp trục chính</span></div>
+          <h3 style="margin:0 0 8px;font-size:16px;color:var(--t1-gold);">“Bạn là Đạo diễn. AI Agent là Đội dựng.”</h3>
+          <p style="margin:0 0 8px;color:var(--t1-text-2);">
+            Giống tinh thần <strong>Vibe Coding</strong> và <strong>Hermes Agent</strong> trên The1ight, trang bán hàng <strong>KHÔNG bán ảo tưởng “1 click ra video triệu view”</strong>. Thay vào đó, nhấn mạnh 4 điểm khác biệt thật:
+          </p>
+          <ul style="margin:0;padding-left:18px;color:var(--t1-text-2);">
+            <li><strong>Giáo trình dùng AI Agent bài bản:</strong> Không dạy bấm vài nút trên app đóng gói; dạy từ tư duy nội dung, phân tích outlier, kể chuyện đến dựng dây chuyền tự động trên máy.</li>
+            <li><strong>Giảng viên thực chiến đẳng cấp:</strong> Anh Ninh (AI Lab) và Vinh tạo được video rất khó, đa thể loại với AI Agent và cầm tay chỉ việc từng bước.</li>
+            <li><strong>Nền tảng hệ thống sẵn có của The1ight:</strong> Có Onboarding Week, bài tập thực hành có Input/Output rõ ràng, Show thành phẩm cuối khóa.</li>
+            <li><strong>Ưu đãi tiên phong (Founding Batch 1):</strong> Mức giá thấp nhất <strong>5.000.000đ</strong> dành cho cộng đồng The1ight, kèm chính sách học lại miễn phí &amp; hoàn tiền 14 ngày.</li>
+          </ul>
+        </div>
+
+        <div class="t1-card">
+          <div style="margin-bottom:8px;"><span class="t1-badge t1-badge--teal">Chân dung học viên mục tiêu</span></div>
+          <p style="margin:0 0 8px;color:var(--t1-text-2);">
+            <strong>Ai sẽ đọc trang này?</strong> Người làm nội dung, chuyên gia, solopreneur hoặc chủ kinh doanh nhỏ muốn xây kênh video để làm thương hiệu cá nhân / bán hàng, nhưng:
+          </p>
+          <ul style="margin:0 0 10px;padding-left:18px;color:var(--t1-text-2);">
+            <li>Ngại lên hình hoặc quay xong không biết dựng sao cho hấp dẫn.</li>
+            <li>Không biết edit (CapCut/Premiere quá tốn thời gian, thuê editor tốn kém và lệch ý).</li>
+            <li>Từng thử tool AI tạo video nhưng ra hình “giả trân”, thiếu cảm xúc, không kiểm soát được từng lớp hình ảnh — âm thanh.</li>
+          </ul>
+          <div class="t1-note">
+            <strong>Yêu cầu đầu vào cần nêu minh bạch:</strong> Máy tính RAM từ <strong>8GB</strong> trở lên, có sử dụng tài khoản AI trả phí (Claude Desktop + bộ công cụ local cài sẵn theo hướng dẫn Onboarding).
+          </div>
+        </div>
+      </div>
+
+      <div class="t1-sec-head">
+        <h2 class="t1-sec-title"><span class="t1-sec-num">03</span> Design System The1ight &amp; Tài liệu tham chiếu</h2>
+      </div>
+
+      <div class="t1-card">
+        <p style="margin:0 0 8px;color:var(--t1-text-2);">
+          Thái giữ đúng hệ thống màu <strong>Dark Teal + Gold</strong> và cấu trúc section của 2 trang đang chạy live trên <code>the1ight.com</code>:
+          <a href="https://the1ight.com/vibe-coding-for-newbie/" target="_blank" rel="noopener">Vibe Coding 101+201 ↗</a> ·
+          <a href="https://the1ight.com/khoa-hoc-mobile-agent-101/" target="_blank" rel="noopener">Xây Trợ Lý AI Agent 24/7 (Hermes) ↗</a>
+        </p>
+        <div class="t1-swatches">
+          <div class="t1-swatch"><span class="t1-swatch-dot" style="background:#16343A;"></span><div class="t1-swatch-info"><strong>Page BG</strong><br/><code>#16343A</code></div></div>
+          <div class="t1-swatch"><span class="t1-swatch-dot" style="background:#1D4149;"></span><div class="t1-swatch-info"><strong>Card Surface</strong><br/><code>#1D4149</code></div></div>
+          <div class="t1-swatch"><span class="t1-swatch-dot" style="background:#152B2F;"></span><div class="t1-swatch-info"><strong>Deep BG</strong><br/><code>#152B2F</code></div></div>
+          <div class="t1-swatch"><span class="t1-swatch-dot" style="background:#FFD94C;"></span><div class="t1-swatch-info"><strong>Brand Gold CTA</strong><br/><code>#FFD94C</code></div></div>
+          <div class="t1-swatch"><span class="t1-swatch-dot" style="background:#F7F2DF;"></span><div class="t1-swatch-info"><strong>Primary Text</strong><br/><code>#F7F2DF</code></div></div>
+          <div class="t1-swatch"><span class="t1-swatch-dot" style="background:#1F8798;"></span><div class="t1-swatch-info"><strong>Accent Teal</strong><br/><code>#1F8798</code></div></div>
+        </div>
+        <div class="t1-note" style="margin-top:12px;">
+          <strong>Typography &amp; Brand Rules:</strong> Sans chính <code>Google Sans Flex</code> / <code>Inter</code> · Serif nhấn <code>STIX Two Text</code> · Logo chính thức: <code>https://the1ight.com/wp-content/uploads/2026/11/logo-the1ight.png</code> · Tên tác giả/Founder luôn viết đúng dấu sắc: <strong>Nguyễn Nhất Quang</strong>.
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: WORKSHOP PAGE ==================== -->
+    <section class="t1-panel" id="tab-workshop">
+      <div class="t1-sec-head">
+        <h2 class="t1-sec-title"><span class="t1-sec-num">P1</span> Trang 1: Landing Page Workshop (Trước Tết)</h2>
+        <span class="t1-badge t1-badge--gold">ƯU TIÊN DỰNG TRƯỚC · Sáng T7, 16/01/2027</span>
+      </div>
+
+      <div class="t1-card-deep">
+        <div class="t1-meta-grid">
+          <div class="t1-meta-item"><div class="t1-meta-label">Tên sự kiện</div><div class="t1-meta-val">Workshop Làm Video Đa Phong Cách bằng AI Agent</div></div>
+          <div class="t1-meta-item"><div class="t1-meta-label">Thời gian</div><div class="t1-meta-val"><strong>Sáng Thứ 7, 16/01/2027</strong> (60–90p · chốt giờ cụ thể)</div></div>
+          <div class="t1-meta-item"><div class="t1-meta-label">Giá vé</div><div class="t1-meta-val"><strong>~200.000đ</strong> (Thái quyết định cuối)</div></div>
+          <div class="t1-meta-item"><div class="t1-meta-label">Slug gợi ý</div><div class="t1-meta-val"><code>the1ight.com/workshop-ai-video/</code></div></div>
+        </div>
+      </div>
+
+      <!-- WS Section 01 -->
+      <div class="t1-wf">
+        <div class="t1-wf-head">
+          <div class="t1-wf-title">Section 01 · Hero Banner (Mở màn &amp; Chốt giá trị ngay)</div>
+          <button class="t1-btn-sm copy-btn" data-copy="ws-s1" type="button">Copy chữ section này</button>
+        </div>
+        <div class="t1-wf-body">
+          <div class="t1-copy-box" id="ws-s1">
+            <p><strong>Eyebrow:</strong> WORKSHOP THỰC CHIẾN · SÁNG THỨ 7, 16/01/2027 · TRỰC TUYẾN QUA ZOOM/MEET</p>
+            <h4>Một đoạn quay thô 40 giây. Năm phong cách video khác nhau. Tự tay dựng hoàn chỉnh cùng AI Agent trong 60 phút.</h4>
+            <p>Bạn không cần biết cắt ghép trên Premiere hay CapCut. Trong buổi workshop thực chiến này, bạn sẽ trực tiếp xem và thực hành quy trình giao việc cho AI Agent — biến từ đoạn quay thô thành file MP4 hoàn chỉnh theo đúng ý đạo diễn của mình.</p>
+            <ul>
+              <li><strong>Trực tiếp làm ra video đầu tay ngay tại buổi</strong> (từ gói tài nguyên &amp; prompt chuẩn bị sẵn).</li>
+              <li><strong>Hiểu cách bóc tách từng lớp của một video hay:</strong> cắt vấp, phụ đề, chữ nhấn, nhạc nền, SFX, màu sắc.</li>
+              <li><strong>Mang về trọn bộ tài liệu thực hành:</strong> Bộ prompt 5 phong cách, Phiếu Brief mẫu, Checklist soát lỗi &amp; Từ điển thuật ngữ làm phim.</li>
+            </ul>
+            <p><strong>CTA Chính:</strong> Đăng ký giữ chỗ Workshop — [200.000đ] &nbsp;|&nbsp; <strong>CTA Phụ:</strong> Xem chi tiết 60 phút học gì</p>
+            <p><em>Ghi chú nhỏ dưới CTA:</em> Thời gian: Sáng Thứ 7, 16/01/2027 ([CHỜ CHỐT GIỜ, vd: 09:30–11:00]) · Có gửi video hướng dẫn cài sẵn Claude Desktop trước buổi học để vào thẳng thực hành.</p>
+          </div>
+          <div class="t1-note"><strong>Gợi ý layout cho Thái:</strong> Cột trái là Copy + CTA vàng <code>#FFD94C</code>, cột phải nhúng <strong>Video Trailer / Before-After</strong> (hoặc ảnh preview 5 phong cách video đặt cạnh nhau).</div>
+        </div>
+      </div>
+
+      <!-- WS Section 02 -->
+      <div class="t1-wf">
+        <div class="t1-wf-head">
+          <div class="t1-wf-title">Section 02 · Showcase “1 Đoạn Quay → 5 Phong Cách”</div>
+          <span class="t1-badge t1-badge--warn">Placeholder 5–6 Video Sample</span>
+        </div>
+        <div class="t1-wf-body">
+          <div class="t1-copy-box">
+            <h4>Đừng nghe nói về AI. Hãy xem cùng 1 đoạn quay 40 giây biến hóa thành 5 phong cách khác nhau:</h4>
+            <p>Tất cả đều được dựng bằng quy trình AI Agent — không mở phần mềm dựng phim thủ công, kiểm soát được nhịp cắt, chữ nhấn, ánh sáng và cảm xúc người xem.</p>
+          </div>
+          <div class="t1-placeholder">
+            <strong>[PLACEHOLDER CHO THÁI — KHỐI VIDEO SHOWCASE]</strong><br/>
+            Thiết kế Grid 1 video gốc nổi bật (Before) + 5 thẻ video dọc 9:16 (After) có tab hoặc carousel vuốt mượt trên mobile:<br/>
+            • <strong>Video Gốc (Before):</strong> Clip người nói thật trước camera (~40s) — <em>đang chờ anh Quang quay theo kịch bản anh Ninh</em><br/>
+            • <strong>Sample 01:</strong> Phong cách Nhịp nhanh (Fast-paced / Short-form)<br/>
+            • <strong>Sample 02:</strong> Phong cách Minh họa / Nhân vật<br/>
+            • <strong>Sample 03:</strong> Phong cách Thời sự / Phim trường (đổi nền, chữ sau lưng)<br/>
+            • <strong>Sample 04:</strong> Phong cách 8-bit / Retro sáng tạo<br/>
+            • <strong>Sample 05:</strong> Phong cách Điện ảnh (Cinematic)<br/>
+            <em>Ghi chú: Hiện đã có sẵn 1 video mẫu <code>ngan-ha.mp4</code> trong thư mục Drive để Thái test khung nhúng trước.</em>
+          </div>
+        </div>
+      </div>
+
+      <!-- WS Section 03 -->
+      <div class="t1-wf">
+        <div class="t1-wf-head">
+          <div class="t1-wf-title">Section 03 · 4 Nỗi đau thực tế (Style Pain Cards The1ight)</div>
+          <button class="t1-btn-sm copy-btn" data-copy="ws-s3" type="button">Copy chữ section này</button>
+        </div>
+        <div class="t1-wf-body">
+          <div class="t1-copy-box" id="ws-s3">
+            <h4>Bạn muốn làm video để xây kênh hoặc bán hàng, nhưng cứ bắt tay vào là tắc ở một trong 4 chỗ này?</h4>
+            <ul>
+              <li><strong>01 · Ngồi cả buổi mới dựng xong 1 clip 60 giây:</strong> Cắt từng đoạn vấp, gõ phụ đề, tìm nhạc, chỉnh hiệu ứng khiến bạn kiệt sức trước khi kịp đăng video thứ ba.</li>
+              <li><strong>02 · Ngại lên hình hoặc không biết dựng sao cho cuốn:</strong> Quay xong nhìn clip thô nhạt nhòa, thiếu điểm nhấn nên lại để đó không dám đăng.</li>
+              <li><strong>03 · Đã thử dùng AI tạo video nhưng kết quả “vô hồn”:</strong> Gõ 1 câu prompt chung chung thì AI làm ra sản phẩm lệch ý, chữ dày đặc, hiệu ứng lộn xộn mà không biết sửa từng chỗ thế nào.</li>
+              <li><strong>04 · Phụ thuộc app đóng gói, không thành quy trình:</strong> Mỗi tuần lại một công cụ AI mới nổi lên; thử hết app này đến app kia nhưng vẫn không có một dây chuyền sản xuất đều đặn.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- WS Section 04 -->
+      <div class="t1-wf">
+        <div class="t1-wf-head">
+          <div class="t1-wf-title">Section 04 · Agenda 60 Phút Thực Chiến (6 Phần đã chốt họp 28/12)</div>
+          <button class="t1-btn-sm copy-btn" data-copy="ws-s4" type="button">Copy bảng Agenda</button>
+        </div>
+        <div class="t1-wf-body">
+          <div class="t1-table-wrap" id="ws-s4">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:90px;">Phần</th>
+                  <th style="width:230px;">Nội dung chính</th>
+                  <th>Bạn sẽ trải nghiệm &amp; mang về gì?</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Phần 1</strong><br/>6 phút</td>
+                  <td><strong>Demo: 1 đoạn quay, 5 phong cách</strong></td>
+                  <td>Xem trực tiếp 1 video gốc 40s biến hóa thành 5 bản dựng: <em>nhịp nhanh, minh họa, thời sự, 8-bit, điện ảnh</em>.</td>
+                </tr>
+                <tr>
+                  <td><strong>Phần 2</strong><br/>10 phút</td>
+                  <td><strong>Quick win: Bản dựng đầu tiên (“Hello World”)</strong></td>
+                  <td>Tải gói tài nguyên mẫu (video thô, thoại, ảnh, prompt sơ khai) và chạy ra ngay video đầu tiên trong vài phút — để tự thấy vì sao prompt sơ khai vẫn chưa đủ hay.</td>
+                </tr>
+                <tr>
+                  <td><strong>Phần 3</strong><br/>11 phút</td>
+                  <td><strong>Xem video lớn lên từng lớp</strong></td>
+                  <td>Giảng viên bật/tắt trực tiếp từng lớp: cắt vấp, phụ đề, hook mở đầu, chữ nhấn, nhạc nền, SFX và 3 bản A/B/C ánh sáng/màu sắc để bạn thấy rõ từng lớp tác động lên cảm xúc ra sao.</td>
+                </tr>
+                <tr>
+                  <td><strong>Phần 4</strong><br/>12 phút</td>
+                  <td><strong>Bạn là đạo diễn: Nói sao cho AI làm đúng ý</strong></td>
+                  <td>Đổi tính từ mơ hồ sang mô tả cụ thể; thực hành điền <strong>Phiếu Brief mẫu</strong> → ghép thành 1 prompt hoàn chỉnh → đối chiếu video mẫu để mở rộng tư duy giao việc cho AI.</td>
+                </tr>
+                <tr>
+                  <td><strong>Phần 5</strong><br/>9 phút</td>
+                  <td><strong>Săn lỗi, sửa một lượt, xuất một lần</strong></td>
+                  <td>Soi lỗi thực tế trên video (chữ dày đặc, SFX rối...), viết phản hồi đúng điểm để AI sửa lại gọn gàng và xuất ra file <strong>MP4 hoàn chỉnh</strong>.</td>
+                </tr>
+                <tr>
+                  <td><strong>Phần 6</strong><br/>12 phút</td>
+                  <td><strong>Tặng bộ tài liệu, Lộ trình học sâu &amp; Q&amp;A</strong></td>
+                  <td>Nhận trọn bộ quà tặng mang về (Prompt 5 phong cách, Phiếu Brief, Checklist, Từ điển thuật ngữ làm phim) + giới thiệu lộ trình Khóa chính 6 buổi Batch 1 sau Tết &amp; giải đáp trực tiếp.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="t1-note"><strong>Lưu ý chuẩn bị trước buổi:</strong> Ngay sau khi đăng ký vào nhóm Zalo, học viên sẽ nhận hướng dẫn ngắn để cài sẵn <strong>Claude Desktop + bộ công cụ local</strong> (chỉ cần chạy 1 lệnh) để 60 phút trong buổi tập trung 100% vào tư duy &amp; thực hành làm video.</div>
+        </div>
+      </div>
+
+      <!-- WS Section 05 & 06 -->
+      <div class="t1-wf">
+        <div class="t1-wf-head">
+          <div class="t1-wf-title">Section 05 &amp; 06 · Giảng viên &amp; Khối Vé Tham Dự</div>
+          <span class="t1-badge t1-badge--warn">Placeholder Bio GV + Link Checkout</span>
+        </div>
+        <div class="t1-wf-body">
+          <div class="t1-grid-2">
+            <div class="t1-placeholder" style="margin:0;">
+              <strong>[PLACEHOLDER — GIẢNG VIÊN &amp; HOST]</strong><br/>
+              • <strong>Anh Ninh (AI Lab) — Giảng viên chính:</strong> [Chờ họ tên đầy đủ, ảnh chân dung, 3 gạch đầu dòng thành tích/kinh nghiệm tạo video khó đa thể loại bằng AI Agent].<br/>
+              • <strong>Nguyễn Nhất Quang — Host &amp; Founder The1ight:</strong> Đồng hành hệ thống hóa giáo trình &amp; chia sẻ lộ trình khóa chính sau buổi <em>(Thái cân đối đặt ở khối Host/Bảo chứng cho tự nhiên)</em>.
+            </div>
+            <div class="t1-copy-box" style="margin:0;">
+              <h4>Vé tham dự Workshop (Trực tuyến)</h4>
+              <p><strong>Phí tham dự:</strong> <code>[200.000đ — Thái chốt cuối]</code> / người <em>(thu phí nhẹ để lọc người học thật, tập trung chất lượng thực hành)</em>.</p>
+              <p><strong>Bao gồm:</strong> 60–90 phút học &amp; thực hành trực tiếp · Gói tài nguyên thực hành · Bộ Prompt 5 phong cách · Phiếu Brief · Checklist soát video · Từ điển thuật ngữ làm phim.</p>
+              <p><strong>Nút CTA:</strong> <code>[CHỜ LINK CHECKOUT WOOCOMMERCE]</code><br/>
+              <strong>Flow tự động:</strong> Thanh toán → Nhận email xác nhận → Vào nhóm Zalo <code>[CHỜ LINK ZALO WORKSHOP]</code> lấy hướng dẫn cài đặt &amp; link Zoom.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: MAIN COURSE PAGE ==================== -->
+    <section class="t1-panel" id="tab-course">
+      <div class="t1-sec-head">
+        <h2 class="t1-sec-title"><span class="t1-sec-num">P2</span> Trang 2: Landing Page Khóa Chính 6 Buổi (Batch 1 Tiên Phong)</h2>
+        <span class="t1-badge t1-badge--ok">Giá tiên phong 5.000.000đ · Sau Tết 2027</span>
+      </div>
+
+      <div class="t1-card-deep">
+        <div class="t1-meta-grid">
+          <div class="t1-meta-item"><div class="t1-meta-label">Tên khóa đề xuất</div><div class="t1-meta-val"><strong>Làm Chủ Quy Trình Dựng Video bằng AI Agent</strong><br/><span style="font-size:11.5px;color:var(--t1-muted);">(Tên gốc Sheet: From Zero to Hero Video AI — Thái có thể tinh chỉnh)</span></div></div>
+          <div class="t1-meta-item"><div class="t1-meta-label">Thời lượng</div><div class="t1-meta-val">1 tuần Onboarding + <strong>5 buổi học + 1 buổi Show</strong> (2h/buổi)</div></div>
+          <div class="t1-meta-item"><div class="t1-meta-label">Học phí Batch 1</div><div class="t1-meta-val"><strong>5.000.000đ</strong> (Mức giá tiên phong rẻ nhất)</div></div>
+          <div class="t1-meta-item"><div class="t1-meta-label">Khai giảng dự kiến</div><div class="t1-meta-val"><strong>Sau Tết Nguyên Đán 2027</strong> · Slug: <code>/khoa-hoc-ai-video/</code></div></div>
+        </div>
+      </div>
+
+      <!-- Course Section 01 -->
+      <div class="t1-wf">
+        <div class="t1-wf-head">
+          <div class="t1-wf-title">Section 01 · Hero Banner (Cộng đồng Tiên phong The1ight)</div>
+          <button class="t1-btn-sm copy-btn" data-copy="cr-s1" type="button">Copy chữ section này</button>
+        </div>
+        <div class="t1-wf-body">
+          <div class="t1-copy-box" id="cr-s1">
+            <p><strong>Eyebrow:</strong> BATCH 1 TIÊN PHONG · CỘNG ĐỒNG THE1IGHT · KHAI GIẢNG SAU TẾT NGUYÊN ĐÁN 2027</p>
+            <h4>Làm Chủ Quy Trình Dựng Video bằng AI Agent — Từ Ý Tưởng Đến Dây Chuyền Xuất Bản Đều Đặn Mỗi Tuần</h4>
+            <p>Không cần biết cắt ghép hay phụ thuộc vào những app AI “một nút bấm” sớm lỗi thời. Trong 6 buổi thực chiến cùng đội ngũ giảng viên đã tạo được những video đa thể loại cực khó bằng AI Agent, bạn sẽ nắm trọn tư duy đạo diễn, nghiên cứu nội dung viral và dựng dây chuyền sản xuất video của riêng mình.</p>
+            <ul>
+              <li><strong>Không cần biết edit:</strong> Tự làm trọn vẹn cả 2 dạng — video quay thật và video minh họa có nhân vật.</li>
+              <li><strong>Tư duy trước, công cụ sau:</strong> Kết hợp nền tảng giáo trình hệ thống của The1ight + kỹ thuật AI Agent thực chiến.</li>
+              <li><strong>Ưu đãi Batch 1 Tiên phong:</strong> Chỉ <strong>5.000.000đ</strong> · Học lại miễn phí các khóa sau · Hoàn tiền 14 ngày.</li>
+            </ul>
+            <p><strong>CTA Chính:</strong> Đăng ký suất Tiên phong — 5.000.000đ &nbsp;|&nbsp; <strong>CTA Phụ:</strong> Xem giáo trình 6 buổi</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Course Section 02 -->
+      <div class="t1-wf">
+        <div class="t1-wf-head">
+          <div class="t1-wf-title">Section 02 · Công thức 02 Năng lực Cốt lõi (Style trang Vibe Coding)</div>
+          <button class="t1-btn-sm copy-btn" data-copy="cr-s2" type="button">Copy chữ section này</button>
+        </div>
+        <div class="t1-wf-body">
+          <div class="t1-copy-box" id="cr-s2">
+            <h4>Vì sao hầu hết mọi người bỏ cuộc sau 3 video đầu tiên?</h4>
+            <p>Vì họ thiếu đồng thời <strong>02 năng lực cốt lõi</strong> để làm video bền vững trong thời đại AI:</p>
+            <ul>
+              <li><strong>Năng lực 01 — Tư duy Nội dung &amp; Đạo diễn (Làm đúng thứ):</strong> Hiểu tâm lý 3 giây đầu, biết dùng AI săn format Outlier đang thắng từ kênh nhỏ, nghiên cứu thương hiệu 4 lớp và kể chuyện có đường cảm xúc — để video kéo đúng người xem và ra chuyển đổi.</li>
+              <li><strong>Năng lực 02 — Làm chủ AI Agent &amp; Dây chuyền Dựng (Dựng đúng cách):</strong> Biết viết brief, giao việc cho AI Agent xử lý từng lớp (cắt vấp, giọng đọc, nhạc, SFX, chữ nhấn, góc máy) và chuẩn hóa thành bộ template sản xuất hàng loạt mỗi tuần.</li>
+              <li><strong>= Kết quả cuối khóa:</strong> Tự tay vận hành một dây chuyền video mang dấu ấn cá nhân — không cần biết edit, vẫn xuất bản đều đặn hàng tuần.</li>
+            </ul>
+          </div>
+          <div class="t1-note"><strong>Gợi ý layout cho Thái:</strong> Tái sử dụng đúng component <code>Card 01 + Card 02 = Card Kết quả</code> của trang Vibe Coding (`t1l-capability-row`).</div>
+        </div>
+      </div>
+
+      <!-- Course Section 03 -->
+      <div class="t1-wf">
+        <div class="t1-wf-head">
+          <div class="t1-wf-title">Section 03 · Thư viện 5–6 Video Sample Đa Thể Loại</div>
+          <span class="t1-badge t1-badge--warn">Placeholder 5–6 Video Sample</span>
+        </div>
+        <div class="t1-wf-body">
+          <div class="t1-placeholder">
+            <strong>[PLACEHOLDER CHO THÁI — GALLERY 5–6 VIDEO SAMPLE]</strong><br/>
+            Bố cục 1 Video Bán Hàng chính (16:9 hoặc 9:16 nổi bật) + lưới 5 Video Sample đa thể loại do Anh Ninh &amp; Vinh thực hiện bằng AI Agent để chứng minh năng lực tạo video khó, đa phong cách:<br/>
+            1. Video quay thật Before → After (AI tự cắt vấp, đổi nền phim trường, chèn chữ sau lưng, SFX)<br/>
+            2. Video minh họa / kể chuyện có nhân vật đơn giản<br/>
+            3. Video nhịp nhanh (Short-form TikTok/Reels/Shorts)<br/>
+            4. Video phong cách 8-bit / sáng tạo đồ họa<br/>
+            5. Video phong cách điện ảnh (Cinematic) / Thời sự<br/>
+            <em>Link tài nguyên có sẵn:</em> <a href="https://drive.google.com/file/d/1RQxT0ya-di1VTEzD6YfovCqumHhO-nDx/view?usp=drivesdk" target="_blank" rel="noopener">ngan-ha.mp4 (Google Drive) ↗</a> — <em>các clip còn lại sẽ cập nhật dần vào cùng thư mục Drive.</em>
+          </div>
+        </div>
+      </div>
+
+      <!-- Course Section 04 -->
+      <div class="t1-wf">
+        <div class="t1-wf-head">
+          <div class="t1-wf-title">Section 04 · Giáo trình chi tiết (Onboarding Week + 6 Buổi)</div>
+          <button class="t1-btn-sm copy-btn" data-copy="cr-s4" type="button">Copy toàn bộ giáo trình</button>
+        </div>
+        <div class="t1-wf-body">
+          <div class="t1-table-wrap" id="cr-s4">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:110px;">Buổi &amp; GV</th>
+                  <th style="width:190px;">Chủ đề</th>
+                  <th>Học gì &amp; Thực hành gì</th>
+                  <th style="width:210px;">Đầu ra (Output)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Tuần 00</strong><br/>Onboarding</td>
+                  <td><strong>Chuẩn bị công cụ &amp; Định vị sơ bộ</strong></td>
+                  <td>Cài sẵn bộ công cụ AI (Claude Desktop + môi trường local), tạo API key, chuẩn bị source quay thật (quay dọc, đủ sáng, tiếng rõ) và trả lời ngắn: nói cho ai, về điều gì, chọn dạng quay thật hay minh họa.</td>
+                  <td>Máy sẵn sàng 100%, Buổi 1 vào thẳng làm video không mất giờ cài đặt.</td>
+                </tr>
+                <tr>
+                  <td><strong>Buổi 01</strong><br/>Anh Ninh</td>
+                  <td><strong>Quy trình dựng video với AI</strong></td>
+                  <td>Tư duy <em>“AI là người dựng, bạn là đạo diễn”</em>; quy trình làm video &amp; cấu trúc prompt hiệu quả; phân biệt video quay thật và video minh họa. Nửa sau chọn 1 dạng thực hành prompt và sửa nhiều vòng.</td>
+                  <td>Prompt + bản nháp <strong>video đầu tay</strong> làm ngay trên lớp, hoàn thiện xuất đăng ở nhà.</td>
+                </tr>
+                <tr>
+                  <td><strong>Buổi 02</strong><br/>Bạn Vinh</td>
+                  <td><strong>Khán giả của bạn thích xem gì</strong></td>
+                  <td>Tâm lý người xem &amp; nguyên tắc 3 giây đầu; dùng AI phân tích video viral; <strong>Case Study Composio (350M+ view / 6 tháng)</strong>; săn Outlier ở kênh nhỏ; <strong>Brand Research 4 lớp</strong> (Thị trường – Khách hàng – Format – Thương hiệu) &amp; Reach vs Depth.</td>
+                  <td>Bảng công thức từ video viral · Bộ hook riêng · Danh sách chủ đề &amp; format nên làm.</td>
+                </tr>
+                <tr>
+                  <td><strong>Buổi 03</strong><br/>Anh Ninh</td>
+                  <td><strong>Tư duy kể chuyện bằng hình ảnh</strong></td>
+                  <td>Cấu trúc kể chuyện, khung kịch bản phổ biến &amp; đường cảm xúc trong video ngắn. Dùng AI viết kịch bản giữ đúng giọng cá nhân, chuyển thành bảng phân cảnh (storyboard) và dựng bản thô.</td>
+                  <td>Kịch bản + bảng phân cảnh + <strong>video kể chuyện bản thô</strong>.</td>
+                </tr>
+                <tr>
+                  <td><strong>Buổi 04</strong><br/>Anh Ninh</td>
+                  <td><strong>Từ video ổn đến video hay</strong></td>
+                  <td>Bộ tiêu chí tự chấm video (<em>mỗi hiệu ứng phải có lý do</em>); vai trò giọng đọc, nhạc nền, SFX, text, góc máy, cỡ cảnh &amp; nhịp cắt. Dùng AI nâng cấp bản thô và so sánh trước – sau.</td>
+                  <td><strong>Video bản nâng cấp</strong> + bảng tự chấm điểm cải thiện trước/sau.</td>
+                </tr>
+                <tr>
+                  <td><strong>Buổi 05</strong><br/>Anh Ninh</td>
+                  <td><strong>Dây chuyền edit video tự động</strong></td>
+                  <td>Tư duy làm series đều đặn vừa sức; tách phần cố định &amp; phần thay đổi; xây bộ prompt mẫu + thư mục dựng hàng loạt; chụp chỉ số (xem hết, lưu, chia sẻ) để AI phân tích đề xuất cải tiến.</td>
+                  <td><strong>Bộ template / dây chuyền</strong> dựng hàng loạt 2–3 video theo series.</td>
+                </tr>
+                <tr>
+                  <td><strong>Buổi 06</strong><br/>Anh Ninh</td>
+                  <td><strong>Show thành phẩm &amp; Tổng kết</strong></td>
+                  <td>Học viên trình chiếu series video tự sản xuất trong tuần sau Buổi 5, nhận góp ý nâng cấp trực tiếp từ giảng viên và chốt kế hoạch duy trì kênh hàng tuần.</td>
+                  <td><strong>Series video thực tế</strong> đã xuất bản + lộ trình duy trì lâu dài.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="t1-note"><strong>Ghi chú kỹ thuật:</strong> Yêu cầu tối thiểu RAM 8GB + tài khoản AI trả phí. Stack thực hành: Claude Desktop + công cụ local (Python, FFmpeg, Hyperframe). Phần tự động đăng qua API Zernio ở Buổi 5 đang chờ anh Ninh chốt có đưa vào hay không — chưa cần cam kết cứng trên trang bán.</div>
+        </div>
+      </div>
+
+      <!-- Course Section 05, 06, 07 -->
+      <div class="t1-wf">
+        <div class="t1-wf-head">
+          <div class="t1-wf-title">Section 05–08 · Đội ngũ Giảng viên, Học phí Tiên phong 5tr &amp; FAQ</div>
+          <button class="t1-btn-sm copy-btn" data-copy="cr-s7" type="button">Copy khối Học phí &amp; FAQ</button>
+        </div>
+        <div class="t1-wf-body">
+          <div class="t1-placeholder">
+            <strong>[PLACEHOLDER — 3 CARD GIẢNG VIÊN &amp; BẢO CHỨNG]</strong><br/>
+            1. <strong>Anh Ninh (AI Lab)</strong> — Giảng viên chính (Buổi 1, 3, 4, 5, 6): [Chờ ảnh + họ tên đầy đủ + bio 3 dòng].<br/>
+            2. <strong>Bạn Vinh</strong> — Giảng viên Tư duy Nội dung &amp; Brand Research (Buổi 2): [Chờ ảnh + họ tên đầy đủ + bio 3 dòng].<br/>
+            3. <strong>Nguyễn Nhất Quang</strong> — Founder The1ight (Bảo chứng hệ thống giáo trình &amp; đồng hành): [Tùy Thái bố trí dạng card thứ 3 hoặc khối Quote bảo chứng].
+          </div>
+
+          <div class="t1-copy-box" id="cr-s7">
+            <h4>Học phí Batch 1 Tiên Phong — 5.000.000đ</h4>
+            <p><strong>Mức giá rẻ nhất dành riêng cho cộng đồng The1ight tiên phong đồng hành cùng Batch 1.</strong> Khai giảng dự kiến <strong>sau Tết Nguyên Đán 2027</strong> (đăng ký sớm để giữ mức giá tiên phong; các đợt sau sẽ điều chỉnh về giá chuẩn).</p>
+            <ul>
+              <li><strong>Trọn gói 1 tuần Onboarding + 5 buổi thực chiến + 1 buổi Show thành phẩm</strong> (2h/buổi, tương tác trực tiếp).</li>
+              <li><strong>Học lại miễn phí các khóa sau:</strong> Nếu đợt này bận hoặc muốn học ôn lại cùng các lớp sau, bạn được tham gia live miễn phí.</li>
+              <li><strong>Cam kết hoàn tiền trong 14 ngày</strong> nếu thấy chương trình không phù hợp (đồng bộ chính sách toàn hệ thống The1ight).</li>
+              <li><strong>Nút CTA:</strong> Đăng ký suất Tiên phong — 5.000.000đ → <code>[CHỜ LINK CHECKOUT WOOCOMMERCE]</code></li>
+            </ul>
+            <p><strong>FAQ chuẩn nên đưa vào (tái sử dụng cấu trúc trang Vibe Coding):</strong></p>
+            <ul>
+              <li><em>1. Tôi chưa biết edit video, chưa dùng CapCut/Premiere có học được không?</em> → Được. Khóa thiết kế từ con số 0 cho người không chuyên edit; bạn học cách làm đạo diễn &amp; giao việc cho AI Agent.</li>
+              <li><em>2. Máy tính cần cấu hình như thế nào?</em> → Máy tính RAM từ 8GB trở lên và có tài khoản AI trả phí. Tuần Onboarding sẽ hướng dẫn cài sẵn toàn bộ môi trường trước khi vào Buổi 1.</li>
+              <li><em>3. Lịch học cụ thể khi nào? Nếu đợt này tôi bận thì sao?</em> → Lớp dự kiến khai giảng sau Tết Nguyên Đán 2027. Khi đăng ký, bạn được quyền <strong>học lại miễn phí các đợt live tiếp theo</strong> của khóa đã mua nên có thể giữ mức giá tiên phong 5.000.000đ trước.</li>
+              <li><em>4. Khóa học khác gì các lớp dạy dùng tool AI tạo video trên mạng?</em> → Không dạy chạy theo 1 app đóng gói. Bạn học tư duy gốc (nghiên cứu khán giả, săn outlier, kể chuyện, chấm điểm từng lớp hình ảnh/âm thanh) và dựng dây chuyền AI Agent chạy thật.</li>
+              <li><em>5. Cần tư vấn trực tiếp trước khi đăng ký?</em> → Nhắn Zalo trực tiếp cho The1ight: <code>https://zalo.me/0388148327</code>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: HANDOFF & CHECKLIST ==================== -->
+    <section class="t1-panel" id="tab-handoff">
+      <div class="t1-sec-head">
+        <h2 class="t1-sec-title"><span class="t1-sec-num">04</span> Tài nguyên gốc &amp; Checklist Bàn giao cho Thái</h2>
+        <span class="t1-badge t1-badge--teal">Tích trực tiếp để theo dõi tiến độ</span>
+      </div>
+
+      <div class="t1-card">
+        <h3 style="margin:0 0 10px;font-size:15px;color:var(--t1-gold);">Link tài liệu gốc (Nguồn sự thật)</h3>
+        <div class="t1-table-wrap" style="margin:0;">
+          <table>
+            <thead>
+              <tr><th>Tài liệu</th><th>Mục đích sử dụng cho Thái</th><th>Đường dẫn</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Google Sheets: Video AI Syllabus</strong></td>
+                <td>Giáo trình gốc 6 buổi, Agenda Workshop, 14 slide Buổi 2 &amp; Todolist</td>
+                <td><a href="https://docs.google.com/spreadsheets/d/1g5135FsutK38jsQkd5JB2R3p532QnhHcRUuNHl09NDY/edit" target="_blank" rel="noopener">Mở Google Sheet ↗</a></td>
+              </tr>
+              <tr>
+                <td><strong>Google Drive: Video AI Course</strong></td>
+                <td>Thư mục chứa video sample (đã có <code>ngan-ha.mp4</code>, sẽ up thêm 4–5 clip)</td>
+                <td><a href="https://drive.google.com/drive/folders/1N7fTAG7Zy0IpKB-qNmxj-9If3ZhD8y73" target="_blank" rel="noopener">Mở Drive Folder ↗</a></td>
+              </tr>
+              <tr>
+                <td><strong>Claude Artifact (Kịch bản Workshop)</strong></td>
+                <td>Bản nháp chi tiết flow 6 phần Workshop của anh Ninh</td>
+                <td><a href="https://claude.ai/artifact/9ruPizme4anV9uD2UxVRVH" target="_blank" rel="noopener">Mở Artifact ↗</a></td>
+              </tr>
+              <tr>
+                <td><strong>Trang mẫu The1ight (Tham chiếu UI)</strong></td>
+                <td>Giữ đồng bộ ngôn ngữ thiết kế, component FAQ, Policy &amp; CTA</td>
+                <td>
+                  <a href="https://the1ight.com/vibe-coding-for-newbie/" target="_blank" rel="noopener">Vibe Coding ↗</a> ·
+                  <a href="https://the1ight.com/khoa-hoc-mobile-agent-101/" target="_blank" rel="noopener">Hermes Agent ↗</a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+
+      <div class="t1-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+          <h3 style="margin:0;font-size:15px;color:var(--t1-gold);">Video quảng cáo &amp; Landing Page tham chiếu (nhặt từ Facebook Saved của Quang)</h3>
+          <span class="t1-badge t1-badge--gold">Mới bổ sung cho Thái</span>
+        </div>
+        <p style="margin:0 0 10px;font-size:13px;color:var(--t1-text-2);">
+          Thái mở nhanh các mẫu bên dưới để bắt nhịp hook, cách trình bày khối Video Demo và bố cục chốt đăng ký trên Landing Page:
+        </p>
+
+        <h4 style="margin:10px 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:0.05em;color:#8BE7F5;">A. 6 Video quảng cáo / demo AI Video đáng tham khảo</h4>
+        <div class="t1-table-wrap" style="margin:0 0 14px;">
+          <table>
+            <thead>
+              <tr><th style="width:190px;">Video &amp; Thời lượng</th><th>Điểm hay nên học cho Landing Page &amp; Video Ads</th><th style="width:120px;">Link</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Video quảng cáo AI Video (Quang chọn trực tiếp)</strong><br/><span style="color:var(--t1-gold);font-size:11.5px;">★ Ưu tiên xem trước · Facebook Video</span></td>
+                <td>Mẫu video quảng cáo lớp AI Video Quang gửi đích danh để Thái tham khảo cách mở đầu, trình bày giá trị và nhịp dựng cho trang bán.</td>
+                <td><a href="https://www.facebook.com/share/v/1FTKKVYv6R/" target="_blank" rel="noopener">Xem Video ↗</a></td>
+              </tr>
+              <tr>
+                <td><strong>“Nghiện” dùng AI edit video, nửa năm không mở CapCut Pro</strong><br/><span style="color:var(--t1-muted);font-size:11.5px;">Facebook Reel · 03:43</span></td>
+                <td>Hook đánh trực diện nỗi đau người dùng CapCut Pro — cực khớp thông điệp <em>“không cần biết edit, giao việc cho AI Agent dựng”</em> cho Section Hero &amp; Pain Points.</td>
+                <td><a href="https://web.facebook.com/reel/1082628414197011/" target="_blank" rel="noopener">Xem Reel ↗</a></td>
+              </tr>
+              <tr>
+                <td><strong>Mê kể chuyện &amp; điện ảnh → 1 máy tính + AI làm phim ngắn</strong><br/><span style="color:var(--t1-muted);font-size:11.5px;">Facebook Reel · 00:53</span></td>
+                <td>Cách mở đầu truyền cảm hứng cho người không có máy quay/ekip — rất hợp làm góc kể chuyện cho Buổi 3 (Storytelling) &amp; phong cách Điện ảnh.</td>
+                <td><a href="https://web.facebook.com/reel/1430207105849533/" target="_blank" rel="noopener">Xem Reel ↗</a></td>
+              </tr>
+              <tr>
+                <td><strong>Mạnh Vibe — Biến ý tưởng thành câu chuyện đáng nhớ</strong><br/><span style="color:var(--t1-muted);font-size:11.5px;">Facebook Reel · 00:45</span></td>
+                <td>Đúng nhịp dựng nhanh 45s, chuyển cảnh cuốn và SFX gọn — chuẩn gu video quảng cáo khóa học của Quang.</td>
+                <td><a href="https://web.facebook.com/reel/913228347958882/" target="_blank" rel="noopener">Xem Reel ↗</a></td>
+              </tr>
+              <tr>
+                <td><strong>Javis + Vbee Quốc Huy Pro (4 bước ra giọng đọc AI thật)</strong><br/><span style="color:var(--t1-muted);font-size:11.5px;">Facebook Reel · 00:50</span></td>
+                <td>Góc demo siêu thực tế cho tệp <strong>ngại lên hình / ngại thu âm</strong> — minh họa cực tốt cho Buổi 4 (Âm thanh, giọng đọc, nhạc &amp; SFX).</td>
+                <td><a href="https://web.facebook.com/reel/2120957682627832/" target="_blank" rel="noopener">Xem Reel ↗</a></td>
+              </tr>
+              <tr>
+                <td><strong>How I use ElevenLabs to replace me</strong><br/><span style="color:var(--t1-muted);font-size:11.5px;">Facebook Video · 00:47</span></td>
+                <td>Mẫu quốc tế ngắn gọn (47s), dẫn chuyện thông minh về việc dùng AI duy trì đăng content đều đặn ngay cả khi bận/ốm.</td>
+                <td><a href="https://web.facebook.com/61574368794852/videos/906215422102775/" target="_blank" rel="noopener">Xem Video ↗</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4 style="margin:10px 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:0.05em;color:#8BE7F5;">B. 6 Landing Page khóa học AI tham chiếu thị trường</h4>
+        <div class="t1-table-wrap" style="margin:0;">
+          <table>
+            <thead>
+              <tr><th style="width:200px;">Trang tham chiếu</th><th>Thái nên soi gì ở trang này?</th><th style="width:120px;">Link</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>AgentCR7 — Khóa làm video bằng Agent</strong><br/><span style="color:var(--t1-gold);font-size:11.5px;">★ Quang chọn trực tiếp · video.agentcr7.com</span></td>
+                <td><strong>Sát nhất về angle “AI Agent làm video”:</strong> cách diễn đạt “ra lệnh để Agent tự viết kịch bản → dựng video hoàn chỉnh”, tặng bộ skill Autovideo, và cấu trúc chốt suất ưu đãi.</td>
+                <td><a href="https://video.agentcr7.com/" target="_blank" rel="noopener">Mở trang ↗</a></td>
+              </tr>
+              <tr>
+                <td><strong>ELO Today — Làm Phim AI Từ A Tới Z</strong><br/><span style="color:var(--t1-gold);font-size:11.5px;">★ Quang chọn trực tiếp · elo.today</span></td>
+                <td>Cách đóng gói hành trình A–Z (kịch bản, storyboard, nhân vật nhất quán, lồng tiếng, hậu kỳ không cần máy quay/ekip) rất dễ hiểu với người mới.</td>
+                <td><a href="https://elo.today/khoa-hoc/lam-phim-ai/" target="_blank" rel="noopener">Mở trang ↗</a></td>
+              </tr>
+              <tr>
+                <td><strong>TVCAI.vn</strong><br/><span style="color:var(--t1-muted);font-size:11.5px;">Học làm video AI từ cơ bản đến nâng cao</span></td>
+                <td>Đối thủ trực tiếp mảng khóa học làm video AI tại VN — soi cách họ bày gallery video sample &amp; học phí để trang The1ight sắc và khác biệt hơn (tư duy Đạo diễn + AI Agent).</td>
+                <td><a href="https://tvcai.vn/" target="_blank" rel="noopener">Mở trang ↗</a></td>
+              </tr>
+              <tr>
+                <td><strong>Phạm Quảng Đại — Trợ Lý AI</strong><br/><span style="color:var(--t1-muted);font-size:11.5px;">phamquangdai.com/tro-ly-ai</span></td>
+                <td>Cách viết copy trực diện, đưa bằng chứng thực tế dày và dẫn dắt xuống nút đăng ký mượt.</td>
+                <td><a href="https://www.phamquangdai.com/tro-ly-ai" target="_blank" rel="noopener">Mở trang ↗</a></td>
+              </tr>
+              <tr>
+                <td><strong>MindMirror — Second Brain Zoom</strong><br/><span style="color:var(--t1-muted);font-size:11.5px;">Workshop / Zoom Landing Page</span></td>
+                <td>Bố cục trang bán sự kiện/Workshop Zoom gọn, hiện đại, tập trung 1 hành động đăng ký rõ ràng.</td>
+                <td><a href="https://mindmirror-secondbrain-zoom-v3.vercel.app/" target="_blank" rel="noopener">Mở trang ↗</a></td>
+              </tr>
+              <tr>
+                <td><strong>TopExpert — AI Business Automation</strong><br/><span style="color:var(--t1-muted);font-size:11.5px;">Paid Social Ad Landing Page</span></td>
+                <td>Mẫu landing page chạy quảng cáo Facebook trả phí cho khóa học AI để tham khảo cấu trúc section &amp; form chốt.</td>
+                <td><a href="https://topexpert.vn/ai-business-automation" target="_blank" rel="noopener">Mở trang ↗</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="t1-card">
+        <h3 style="margin:0 0 10px;font-size:15px;color:var(--t1-gold);">Checklist 8 Placeholder &amp; Đầu việc cần hoàn tất trước khi Publish</h3>
+        <ul class="t1-check-list" id="handoffChecklist">
+          <li class="t1-check-item">
+            <input type="checkbox" id="ck1" />
+            <label for="ck1"><strong>[Thái quyết] Chốt giá vé Workshop (~200.000đ) &amp; Giờ cụ thể sáng Thứ 7, 16/01/2027</strong> (gợi ý 09:30–11:00 hoặc 10:00–11:30).</label>
+          </li>
+          <li class="t1-check-item">
+            <input type="checkbox" id="ck2" />
+            <label for="ck2"><strong>[Thái làm] Tạo 2 sản phẩm WooCommerce tách riêng</strong> (1: Vé Workshop 16/01 · 2: Khóa chính AI Video Batch 1 — 5.000.000đ) lấy link checkout thẳng <code>?add-to-cart=...</code>.</label>
+          </li>
+          <li class="t1-check-item">
+            <input type="checkbox" id="ck3" />
+            <label for="ck3"><strong>[Thái làm] Cài Email tự động sau thanh toán + Link 2 nhóm Zalo</strong> (nhóm Zalo Workshop để gửi hướng dẫn cài Claude Desktop trước buổi &amp; nhóm Zalo Khóa chính).</label>
+          </li>
+          <li class="t1-check-item">
+            <input type="checkbox" id="ck4" />
+            <label for="ck4"><strong>[Chờ team] Gắn 5–6 Video Sample</strong> (1 clip bán hàng + 5 phong cách đa thể loại) vào Section Showcase của cả 2 trang khi anh Ninh &amp; anh Quang bàn giao.</label>
+          </li>
+          <li class="t1-check-item">
+            <input type="checkbox" id="ck5" />
+            <label for="ck5"><strong>[Chờ team] Điền Họ tên đầy đủ, Bio 3 dòng &amp; Ảnh chân dung</strong> của Anh Ninh (AI Lab) và Bạn Vinh.</label>
+          </li>
+          <li class="t1-check-item">
+            <input type="checkbox" id="ck6" />
+            <label for="ck6"><strong>[Thái cân đối] Bố trí khối Host / Bảo chứng của Nguyễn Nhất Quang</strong> (lưu ý viết đúng dấu sắc “Nhất”).</label>
+          </li>
+          <li class="t1-check-item">
+            <input type="checkbox" id="ck7" />
+            <label for="ck7"><strong>[Thái rà soát] Tối ưu tên khóa chính nếu có phương án sắc hơn</strong> (hiện dùng tạm: <em>Làm Chủ Quy Trình Dựng Video bằng AI Agent — Từ Ý Tưởng Đến Dây Chuyền Tự Động</em>).</label>
+          </li>
+          <li class="t1-check-item">
+            <input type="checkbox" id="ck8" />
+            <label for="ck8"><strong>[QA trước mở bán] Kiểm tra hiển thị Mobile, tốc độ tải video sample và chạy thử 1 đơn test</strong> (thanh toán → email tự động → link vào nhóm Zalo).</label>
+          </li>
+        </ul>
+      </div>
+
+      <div class="t1-note">
+        <strong>Mốc vận hành nội bộ team (không cần đưa lên trang bán):</strong> 04/01/2027 họp chốt khung slide Workshop · 07–09/01/2027 tổng duyệt Workshop · 16/01/2027 tổ chức Workshop · Nếu đạt từ 5 học viên đăng ký trở lên, team họp 1 tuần sau Tết để chạy Onboarding và khai giảng khóa chính khoảng 3 tuần sau Tết.
+      </div>
+    </section>
+
+    <footer class="t1-footer">
+      <span>Prepared for Thái · The1ight Marketing &amp; Web Ops</span>
+      <span>Cập nhật: 30/12/2026 (v3) · Đã bổ sung đủ 6 Video &amp; 6 Landing Page tham chiếu (kèm 3 link Quang chọn trực tiếp)</span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.getElementById('briefRoot');
+      const tabs = document.querySelectorAll('.t1-tab');
+      const panels = document.querySelectorAll('.t1-panel');
+      const toggleAllBtn = document.getElementById('toggleAllBtn');
+
+      tabs.forEach(btn => {
+        btn.addEventListener('click', () => {
+          root.classList.remove('show-all');
+          toggleAllBtn.textContent = 'Xem tất cả 4 phần';
+          tabs.forEach(t => t.classList.remove('is-active'));
+          panels.forEach(p => p.classList.remove('is-active'));
+          btn.classList.add('is-active');
+          const target = document.getElementById('tab-' + btn.dataset.tab);
+          if (target) target.classList.add('is-active');
+        });
+      });
+
+      toggleAllBtn.addEventListener('click', () => {
+        const showingAll = root.classList.toggle('show-all');
+        toggleAllBtn.textContent = showingAll ? 'Quay lại chế độ Tab' : 'Xem tất cả 4 phần';
+      });
+
+      document.querySelectorAll('.copy-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const el = document.getElementById(btn.dataset.copy);
+          if (!el) return;
+          const text = el.innerText.trim();
+          const done = () => {
+            const orig = btn.textContent;
+            btn.textContent = 'Đã copy ✓';
+            setTimeout(() => { btn.textContent = orig; }, 1600);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done).catch(done);
+          } else {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); } catch (e) {}
+            document.body.removeChild(ta);
+            done();
+          }
+        });
+      });
+
+      // Persist checklist state locally
+      const storageKey = 't1_ai_video_brief_checks_v1';
+      let saved = {};
+      try { saved = JSON.parse(localStorage.getItem(storageKey) || '{}'); } catch (e) {}
+      document.querySelectorAll('#handoffChecklist input[type="checkbox"]').forEach(cb => {
+        if (saved[cb.id]) {
+          cb.checked = true;
+          cb.closest('.t1-check-item').classList.add('is-done');
+        }
+        cb.addEventListener('change', () => {
+          cb.closest('.t1-check-item').classList.toggle('is-done', cb.checked);
+          saved[cb.id] = cb.checked;
+          try { localStorage.setItem(storageKey, JSON.stringify(saved)); } catch (e) {}
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
